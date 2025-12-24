@@ -1,6 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://bu168yvvfp1xk"]
+[gd_scene load_steps=6 format=3 uid="uid://bu168yvvfp1xk"]
 
 [ext_resource type="Script" uid="uid://cdc0cnnvsaqhk" path="res://Sripts/manche_BT.gd" id="1_jqd8f"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_vr0vx"]
+device = -1
+keycode = 32
+unicode = 32
+
+[sub_resource type="Shortcut" id="Shortcut_5y02d"]
+events = [SubResource("InputEventKey_vr0vx")]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jqd8f"]
 bg_color = Color(1, 1, 1, 1)
@@ -31,6 +39,7 @@ offset_left = 1052.0
 offset_top = 560.0
 offset_right = 1108.0
 offset_bottom = 607.0
+shortcut = SubResource("Shortcut_5y02d")
 text = "Next"
 
 [node name="Timer" type="Timer" parent="."]

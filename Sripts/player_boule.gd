@@ -2,11 +2,13 @@ extends Node2D
 @onready var boule  : RigidBody2D = $boule
 @onready var mesh_instance = $boule/MeshInstance2D
 @onready var name_player = $boule/Name
+@onready var colision = $boule/CollisionShape2D
 
 @onready var sprite = $boule/Sprite2D
 
 func _ready() -> void:
-	pass
+	SignalInt.update_size.connect(update_size)
+	update_size()
 
 func add_force(x: float,y:float):
 	var vec=Vector2(x,y)
@@ -22,9 +24,8 @@ func add_color(r,g,b)->void:
 func _update_label_size():
 	# Récupère la taille du mesh (rayon)
 	var radius = mesh_instance.mesh.radius if mesh_instance.mesh and mesh_instance.mesh.has_method("get_radius") else 50.0
-
 	# Taille maximale que le label peut occuper (en pixels)
-	var max_width = radius * 2.0
+	var max_width = radius * 2.0 
 
 	# On ajuste la taille du label en fonction
 	name_player.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -69,9 +70,18 @@ func upadate_icone(icone=0)->void:
 		path_icone="res://Asset/kiwi.png"
 	var tex : Texture = load(path_icone)
 	sprite.texture=tex
-	var size=tex.get_size()
-	var radius = mesh_instance.mesh.radius if mesh_instance.mesh and mesh_instance.mesh.has_method("get_radius") else 50.0
-	var scale_p=Vector2(radius*2/size.x,radius*2/size.y)
-	sprite.scale=scale_p
+	update_size()
+func update_size()->void :
+	var w_size=Global.window_size
+	var scale=Vector2(w_size.x/1152.0,w_size.y/648.0)
+	if sprite.texture:
+		var tex =sprite.texture
+		var size=tex.get_size()
+		var radius = mesh_instance.mesh.radius if mesh_instance.mesh and mesh_instance.mesh.has_method("get_radius") else 50.0
+		var scale_p=Vector2(radius*2/size.x,radius*2/size.y)
+		sprite.scale=scale_p*scale
+		name_player.scale=scale
+		name_player.position = Vector2(-radius, -radius)*scale
+		colision.scale=scale
 	
 	

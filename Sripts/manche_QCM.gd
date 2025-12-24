@@ -48,7 +48,7 @@ func update_state():
 		State.ANSWER:
 			new_state=State.ANSWER2
 		State.ANSWER2:
-			if count_q == MAX_QUESTION-1 or Global.ENDMANCHE==true:
+			if count_q == MAX_QUESTION-1 or Global.ENDMANCHE==true or Global.ENDGAME==true:
 				new_state=State.RES
 			else:
 				new_state=State.QUESTION

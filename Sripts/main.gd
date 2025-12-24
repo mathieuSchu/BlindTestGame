@@ -81,12 +81,9 @@ func update_state(id_event):
 		Global.State.CONNECTION_CLIENT:
 			new_state=Global.State.SELECTE
 		Global.State.SELECTE:
-			if Global.ENDGAME == true:
-				new_state=Global.State.RESULT
-			else :
-				new_state=Global.State.MANCHE
+			new_state=Global.State.MANCHE
 		Global.State.MANCHE:
-			if id_event == 0 :
+			if id_event == 0 and Global.ENDGAME==false:
 				new_state=Global.State.SELECTE
 			else :
 				new_state=Global.State.RESULT
@@ -113,7 +110,7 @@ func on_enter_intro()->void:
 	
 	
 func on_enter_config()->void:
-	$intro.free()
+	$intro.visible=false 
 	print(" Main Config")
 	conf.show_list_manche(list_manche)
 	conf.visible=true
@@ -145,6 +142,8 @@ func on_enter_connection_client()->void:
 	
 	
 func on_enter_selecte()->void:
+	if $intro:
+		$intro.free()
 	if boule_scene:
 		boule_scene.free()
 	if qr:

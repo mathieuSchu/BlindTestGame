@@ -30,7 +30,7 @@
         "answer":["Hémoglobine","Insuline","Adrénaline","Éleonine"]
     },
     {
-        "question":{"text":"Lorsqu’Éléonore retire sa main rapidement après une brûlure, ce réflexe est contrôlé principalement par :","image":"","audio":""},
+        "question":{"text":"Lorsqu’Éléonore retire sa main rapidement après une brûlure,\n ce réflexe est contrôlé principalement par :","image":"","audio":""},
         "answer":["La moelle épinière","Le cerveau","Les muscles","Elle la retire pas"]
     },
     {
