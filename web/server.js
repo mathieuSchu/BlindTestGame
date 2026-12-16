@@ -1,216 +1,121 @@
-// ---------------------------
-//  IMPORTS
-// ---------------------------
-const express = require("express");
-const http = require("http");
+﻿const express = require("express");
+const http = require("node:http");
+const path = require("node:path");
+const { randomUUID } = require("node:crypto");
 const WebSocket = require("ws");
 
-const app = express();
-const server = http.createServer(app);
+function createRelay(godotUrl = process.env.GODOT_URL || "ws://127.0.0.1:8081") {
+  const app = express();
+  app.use(express.static(path.join(__dirname, "public")));
+  const server = http.createServer(app);
+  const clients = new WebSocket.Server({ server, maxPayload: 4096 });
+  const players = new Map();
+  let godot, retry;
+  let phase = "lobby";
 
+  function send(ws, message) {
+    if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify(message));
+  }
 
-// ---------------------------
-//  SERVEUR WEB → joueurs
-// --------------------------
-const wss_player = new WebSocket.Server({ server });
-
-// ---------------------------
-//  ETAT GLOBAL DU JEU
-// ---------------------------
-let GAME_STATE = "lobby"; 
-// lobby  → inscriptions ouvertes
-// selection → inscriptions fermées
-// question → question en cours
-// results → fin de manche
-
-// ---------------------------
-//  SERVEUR GODOT → port 8081
-// ---------------------------
-let godot = null;
-let ws_godot = null;
-
-function connectToGodot() {
-const ws_godot = new WebSocket("ws://localhost:8081");
-
-
-ws_godot.on("open", () => {
-    console.log("🎮 Connecté à Godot !");
-    godot = ws_godot;
-});
-
-ws_godot.on("message", msg => {
-    let data = JSON.parse(msg.toString());
-    console.log("📩 Message Godot:", data);
-
-    // ----------- Godot change l'état du jeu -----------
-    if (data.type === "setState") {
-        GAME_STATE = data.state;
-        console.log("🔄 STATE changé par Godot :", GAME_STATE);
-        if (GAME_STATE == "end"){
-          console.log("🛑 Fermeture du serveur demandée par Godot");
-
-          server.close(() => {
-          console.log("✅ Serveur HTTP fermé");
-          process.exit(0);
-          });
-        }
-    }
-    // ----------- Godot envoie une question -----------
-    else if (data.type === "question") {
-        console.log("Question");
-        for (const key of Object.keys(players)) {
-        players[key].personal_state.type= "question";
-        players[key].personal_state.value= data.numChoices;
-        }
-        broadcast(data);
-    }
-    // ----------- Godot demande une selection -----------
-    else if (data.type === "selection"){
-      console.log("Selection");
-      players[data.id].personal_state.type = "selection";
-      players[data.id].personal_state.value= data.numChoices;
-      broadcast(data);
-    }
-    // ----------- Godot demande une atente -----------
-    else if (data.type === "wait"){
-      console.log("wait");
-      for (const key of Object.keys(players)) {
-        players[key].personal_state.type= "wait";
+  function connect() {
+    godot = new WebSocket(godotUrl, { handshakeTimeout: 5000 });
+    godot.on("error", err => console.warn("Godot :", err.message));
+    godot.on("open", () => {
+      console.log("Connecté à Godot");
+      for (const ws of clients.clients) send(ws, { type: "needLogin" });
+    });
+    godot.on("close", () => {
+      // Une nouvelle instance de Godot démarre une nouvelle partie.
+      for (const p of players.values()) clearTimeout(p.expiry);
+      players.clear();
+      phase = "lobby";
+      for (const ws of clients.clients) ws.close(1012);
+      if (server.listening) retry = setTimeout(connect, 2000);
+    });
+    godot.on("message", raw => {
+      const data = JSON.parse(raw.toString());
+      if (data.type === "setState") phase = data.state;
+      if (!["question", "selection", "wait", "setState"].includes(data.type)) return;
+      for (const p of players.values()) {
+        const active = data.type === "question" ||
+          (data.type === "selection" && data.id === p.id);
+        p.info.personal_state = active
+          ? { type: data.type, value: data.numChoices }
+          : { type: "wait", value: 0 };
+        send(p.ws, active ? data : { type: "wait" });
       }
-      broadcast(data);
+    });
+  }
+
+  clients.on("connection", (ws, req) => {
+    const ip = req.socket.remoteAddress.replace(/^::ffff:/, "");
+    let player;
+    ws.on("error", err => console.warn(err.message));
+
+    function attach(p) {
+      clearTimeout(p.expiry);
+      p.ws?.close(4001, "Session reprise");
+      player = p;
+      p.ws = ws;
+      p.ip = ip;
+      send(ws, { type: "restore", clientId: p.token, player: p.info });
     }
-});
 
-ws_godot.on("close", () => {
-    console.log("❌ Godot déconnecté");
-});
+    ws.on("message", raw => {
+      let data;
+      try { data = JSON.parse(raw.toString()); } catch { return; }
+      if (!data || ws.readyState !== WebSocket.OPEN) return;
+      if (godot?.readyState !== WebSocket.OPEN) return send(ws, { type: "offline" });
+      if (!player && data.type === "identify") {
+        const known = [...players.values()].find(p => p.token === data.clientId);
+        if (known) return attach(known);
+        return send(ws, { type: "needLogin", locked: phase !== "lobby" });
+      }
+      if (!player && data.type === "join") {
+        const name = typeof data.player === "string" ? data.player.trim() : "";
+        if (!name || !Number.isInteger(data.icone) || data.icone < 0 || data.icone > 7) return;
+        const known = [...players.values()].find(p =>
+          p.ip === ip && p.info.name.toLowerCase() === name.toLowerCase());
+        if (known) {
+          if (known.ws) return send(ws, { type: "nameTaken" });
 
-ws_godot.on("error", err => {
-    console.log("⚠ Erreur Godot:", err);
-});
-
-}
-
-// ---------------------------
-//  FICHIERS WEB
-// ---------------------------
-app.use(express.static("public"));
-
-// ---------------------------
-//  GESTION DES JOUEURS
-// ---------------------------
-let players = {}; // clientId -> { name,icone,personal_state{wait,question,selection}}
-let sockets = {}; // websocket -> {clientId  }
-
-wss_player.on("connection", (ws,req) => {
-  console.log("✅ Un joueur s'est connecté");
-
-  ws.on("message", (msg) => {
-    let data = JSON.parse(msg.toString());
-
-    // ------------- IDENTIFICATION -------------
-    if (data.type === "identify") {
-      let id = data.clientId;
-      sockets[ws] = id;
-      if (players[id]) {
-        // Joueur déjà connu → renvoyer ses infos
-        ws.send(JSON.stringify({
-          type: "restore",
-          player: players[id] 
-        }));
-        console.log("Joueur reconnu  :",players[id].name,"Stat",players[id].personal_state.type);
-        //sendToGodot({type: "join",id: data.clientId,player:players[id]});
-      } else {
-        // Nouveau joueur
-        if (GAME_STATE !== "lobby")
-        {
-            ws.send(JSON.stringify({
-                        type: "cantJoin"
-                    }));
-            console.log("⛔ Nouveau joueur refusé (jeu en cours)");
+          // L'identifiant Godot reste stable, mais l'ancien navigateur perd son accès.
+          known.token = randomUUID();
+          return attach(known);
         }
-        else{
-        ws.send(JSON.stringify({ type: "needLogin" }));
-        console.log("🆕 Nouveau joueur détecté");
-        }
+        if (phase !== "lobby") return send(ws, { type: "cantJoin" });
+        const p = { id: randomUUID(), token: randomUUID(), info: { name, icone: data.icone,
+          personal_state: { type: "wait", value: 0 } } };
+        players.set(p.id, p);
+        send(godot, { type: "join", id: p.id, player: p.info });
+        return attach(p);
       }
-    }
-    // ------------- LOGIN -------------
-    else if (data.type === "join") 
-    {
-      if (GAME_STATE !=="lobby")
-      {
-          ws.send(JSON.stringify({
-                        type: "cantJoin"
-                    }));
-          console.log("⛔ Nouveau joueur refusé (jeu en cours)");
-      }
-      else
-      {
-        players[data.clientId] = { name: data.player, icone: data.icone , personal_state: {type :"wait",value : 0}};
-        console.log("📝 Inscription joueur : ",players[data.clientId].name,"; icone : ",players[data.clientId].icone);
-        sendToGodot({type: "join",id: data.clientId,player:players[data.clientId]});
-      }
-      
-    }
+      if (data.type !== "answer" || player?.ws !== ws) return;
+      const state = player.info.personal_state;
+      if (state.type === "wait" || !Number.isInteger(data.answer) ||
+          data.answer < 0 || data.answer >= state.value) return;
+      state.type = "wait";
+      send(godot, { type: "playerAnswer", id: player.id, answer: data.answer, time: 0 });
+    });
 
-    // ------------- RÉPONSE DU JOUEUR -------------
-    else if (data.type === "answer") {
-      let id = data.clientId;
-      let answer = data.answer;
-      let time = data.time;
-      players[id].personal_state.type = "wait";
-      console.log("Réponce du joueur ",id,"; réponse : ",answer);
-      sendToGodot({type: "playerAnswer",id: id,answer: answer,time:time});
-    }
+    ws.on("close", () => {
+      if (player?.ws !== ws) return;
+      player.ws = null;
+      if (phase !== "lobby") return;
+      player.expiry = setTimeout(() => {
+        if (phase !== "lobby" || player.ws || !players.delete(player.id)) return;
+        send(godot, { type: "leave", id: player.id });
+      }, 30000);
+    });
   });
 
-  ws.on("close", () => {
-    let id = sockets[ws]
-    console.log("🔴 Joueur déconnecté : ",id);
-    if(GAME_STATE === "lobby")
-    {
-      delete players[id]
-      sendToGodot({type: "leave",id: id});
-    }
+  server.once("listening", connect);
+  server.once("close", () => {
+    clearTimeout(retry);
+    godot?.terminate();
   });
-});
-
-// ---------------------------
-//  BROADCAST AUX JOUEURS
-// ---------------------------
-function broadcast(obj) {
-  let msg = JSON.stringify(obj);
-  wss_player.clients.forEach(client  => {
-    if (client.readyState === WebSocket.OPEN) client.send(msg);
-  });
+  return server;
 }
 
-// ---------------------------
-//  ENVOYER À GODOT
-// ---------------------------
-function sendToGodot(obj) {
-    if (godot && godot.readyState === WebSocket.OPEN) {
-        godot.send(JSON.stringify(obj));
-    } else {
-        console.log("⚠ Impossible d'envoyer à Godot : socket fermée");
-    }
-}
-
-function sendQuestion(questionText, answers) {
-  let msg = {
-    type: "question",
-    answers: answers // tableau ["A", "B", "C", "D"]
-  };
-  broadcast(msg);
-}
-// ---------------------------
-//  LANCER SERVEUR
-// ---------------------------
-const PORT = 3000;
-server.listen(PORT, () => {
-  console.log("🚀 Serveur lancé sur http://localhost:" + PORT);
-  connectToGodot();
-});
-
-process.stdin.resume();
+module.exports = createRelay;
+if (require.main === module) createRelay().listen(3000, () => console.log("Relais :3000"));

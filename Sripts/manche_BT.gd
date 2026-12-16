@@ -182,7 +182,7 @@ func delete_answers()->void:
 func _recived_answer(player_id,answer)->void:
 	nb_answer_recived+=1
 	if answer == good_answer:
-		var point=int(((Global.timeout-time.time_left)/Global.timeout)*2000.0)+1000
+		var point = Global.correct_answer_points(time)
 		Global.list_player[player_id].local_score+=point
 		Global.list_player[player_id].global_score+=point
 	if nb_answer_recived == nb_player:

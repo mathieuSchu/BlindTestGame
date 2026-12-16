@@ -1,84 +1,56 @@
-let ws;
-let clientId;
-let playerName = "";
+﻿let ws;
+let clientId = localStorage.getItem("clientId");
 let hasAnsweredCurrentQuestion = false;
 const availableAvatars = ['🐮', '🎸', '🍉', '❄️', '🎷', '🏎️', '🦖', '🥝'];
 let currentAvatarIndex = 0;
 
-document.addEventListener("DOMContentLoaded", () => {
-    // Générer un ID unique si pas déjà en mémoire
-    clientId = localStorage.getItem("clientId");
-    if (!clientId) {
-        clientId = "client-" + Math.random().toString(36).substr(2, 9);
+function login(message, disabled = false) {
+  document.getElementById("header-display").style.display = "none";
+  document.querySelector("#login h2").textContent = message;
+  document.getElementById("joinBtn").disabled = disabled;
+  showState("login");
+}
+
+function connect() {
+  login("Connexion au jeu…", true);
+  ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host);
+  ws.onopen = () => ws.send(JSON.stringify({ type: "identify", clientId }));
+  ws.onclose = event => {
+    if (event.code === 4001) return login("Partie ouverte dans un autre onglet.", true);
+    login("Connexion perdue. Nouvelle tentative…", true);
+    setTimeout(connect, 1500);
+  };
+  ws.onmessage = event => {
+    const data = JSON.parse(event.data);
+    switch (data.type) {
+      case "offline": return login("En attente de Godot…", true);
+      case "needLogin": return login(data.locked ? "Reprends la partie avec ton pseudo" : "Rejoins la partie !");
+      case "nameTaken": return login("Ce pseudo est déjà connecté sur cette IP.");
+      case "cantJoin": return login("Partie en cours. Vérifie ton pseudo et ton réseau.");
+      case "restore":
+        clientId = data.clientId;
         localStorage.setItem("clientId", clientId);
-    }
-
-    // Connexion WebSocket
-    ws = new WebSocket("ws://" + window.location.host);
-    
-    ws.onopen = () => {
-    console.log("✅ Connecté au serveur");
-    // Identification immédiate
-    ws.send(JSON.stringify({ type: "identify", clientId: clientId }));
-  };
-
-  ws.onmessage = (event) => {
-    let data = JSON.parse(event.data);
-    console.log("📩 Message reçu:", data);
-
-    if (data.type === "needLogin") {
-      showState("login");
-    }
-    else if (data.type === "restore") {
-      playerName = data.player.name;
-      playericoneid = data.player.icone;
-      state=data.player.personal_state.type;
-      // TODO: Mettre à jour l'affichage de l'avatar/pseudo si besoin
-      updateHeaderDispay(playerName,playericoneid);
-      if (state == "wait"){
-        showState("wait");
-      }
-      else if (state == "question"){
-        showState("game3");
-        initializeNewRound(data.player.personal_state.value,"Répondez vite");
-      }
-      else if (state == "selection"){
-        showState("game3");
-        initializeNewRound(data.player.personal_state.value,"Selection de la manche");
-      }
-    }
-    else if (data.type === "question") {
-      showState("game3");
-      initializeNewRound(data.numChoices,"Répondez vite");
-    }
-    else if (data.type === "selection") {
-        if(data.id === clientId)
-      showState("game3");
-      initializeNewRound(data.numChoices,"Selection de la manche");
-    }
-    else if (data.type === "wait") {
-      showState("wait");
+        updateHeaderDispay(data.player.name, data.player.icone);
+        return displayRound(data.player.personal_state.type, data.player.personal_state.value);
+      default: displayRound(data.type, data.numChoices);
     }
   };
-   // Bouton login
+}
+
+function displayRound(type, count) {
+  if (type === "wait") return showState("wait");
+  showState("game3");
+  initializeNewRound(count, type === "selection" ? "Sélection de la manche" : "Répondez vite");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
   setupAvatarChooser();
   document.getElementById("joinBtn").addEventListener("click", () => {
-        playerName = document.getElementById("name").value || "Anonyme"; 
-        // 🔑 NOUVEAU: Récupérer l'index (ID) de l'avatar choisi
-        const selectedIconId = currentAvatarIndex; 
-        
-
-        // 🔑 ENVOI DE L'AVATAR AU SERVEUR (vous envoyez l'index 'icone')
-        ws.send(JSON.stringify({ 
-            type: "join", 
-            clientId: clientId, 
-            player: playerName, 
-            icone: selectedIconId 
-        })); 
-        updateHeaderDispay(playerName,selectedIconId)
-        showState("wait");
-    });
-
+    const player = document.getElementById("name").value.trim() || "Anonyme";
+    if (ws.readyState === WebSocket.OPEN)
+      ws.send(JSON.stringify({ type: "join", player, icone: currentAvatarIndex }));
+  });
+  connect();
 });
 
 function updateHeaderDispay(playerName,iconeid){
@@ -116,8 +88,8 @@ function showState(state) {
 function sendAnswer(choice) {
   if (ws && ws.readyState === WebSocket.OPEN && !hasAnsweredCurrentQuestion) 
   {
-    const reactionTimeMs = Date.now() - questionStartTime;
-    ws.send(JSON.stringify({ type: "answer", clientId: clientId, answer: choice,time :0}));
+
+    ws.send(JSON.stringify({ type: "answer", answer: choice,time :0}));
   }
 }
 
@@ -168,7 +140,7 @@ function blockAnswers(chosenButton) {
 
 function enableAllAnswers() {
     hasAnsweredCurrentQuestion = false;
-    questionStartTime = null; // Réinitialise le temps de début
+
     document.querySelectorAll("#answers button").forEach(btn => {
         btn.disabled = false;
         btn.classList.remove('chosen'); 
@@ -202,10 +174,3 @@ function setupAvatarChooser() {
         updateAvatarDisplay();
     });
 }
-
-document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) {
-        // La page redevient visible → refresh
-        location.reload();
-    }
-});

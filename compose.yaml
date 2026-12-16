@@ -1,0 +1,9 @@
+services:
+  relay:
+    build: ./web
+    ports:
+      - "3000:3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      GODOT_URL: ws://host.docker.internal:8081

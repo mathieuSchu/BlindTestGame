@@ -131,7 +131,7 @@ func on_enter_connection_serve()->void:
 func on_enter_connection_client()->void:
 	print(" Main Connection client")
 	var ip := get_local_ip()
-	var url ="%s:3000" % ip
+	var url ="http://%s:3000/" % ip
 	var bytes := PackedByteArray() 
 	for c in url.to_ascii_buffer():
 		bytes.append(c)

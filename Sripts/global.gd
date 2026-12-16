@@ -13,3 +13,6 @@ var ENDGAME : bool = false
 var ENDMANCHE : bool = false
 const BASE_FONT_SIZE = 24
 const BASE_RESOLUTION = Vector2(1152, 648)
+
+func correct_answer_points(timer: Timer) -> int:
+	return 1000 + int(2000.0 * timer.time_left / timer.wait_time)
