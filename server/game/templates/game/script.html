@@ -1,0 +1,8 @@
+﻿<script>
+function csrf(){return document.cookie.split('; ').find(x=>x.startsWith('csrftoken='))?.split('=')[1]||''}
+async function post(url,data){let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':csrf()},body:JSON.stringify(data)});let d=await r.json();if(!r.ok)throw Error(d.error||'Erreur serveur');document.getElementById('error').textContent='';return d}
+async function getState(creds){let r=await fetch('/api/state/?'+new URLSearchParams(creds));let d=await r.json();if(!r.ok)throw Error(d.error||'Erreur serveur');return d}
+function showError(e){document.getElementById('error').textContent=e.message}
+function renderPlayers(players){let list=document.getElementById('players');list.replaceChildren(...players.map(p=>{let li=document.createElement('li');li.textContent=p.name+' · '+p.score+' point(s)';return li}))}
+function renderAnswers(q,player,disabled=false){let box=document.getElementById('answers');let signature=JSON.stringify([q.answers,q.correct,player,disabled]);if(box.dataset.signature===signature&&box.children.length)return;box.dataset.signature=signature;box.replaceChildren(...q.answers.map((answer,i)=>{let b=document.createElement('button');b.className='choice'+(q.correct===i?' correct':'');b.textContent=answer;b.disabled=!player||disabled;if(player)b.onclick=()=>choose(i);return b}))}
+</script><form hidden>{% csrf_token %}</form>

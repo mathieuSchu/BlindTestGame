@@ -1,0 +1,23 @@
+﻿{% extends 'game/base.html' %}{% block content %}
+<a href="/">← Accueil</a><h1>Mode test</h1>
+<p>Préparez une partie : un joueur fictif sera ajouté automatiquement. Vous contrôlez les deux écrans.</p>
+<div id="setup" class="card">
+  <h2>Préparer une partie de test</h2>
+  <fieldset><legend>Collections actives</legend>
+    {% for pack in packs %}<label class="pack-option"><input type="checkbox" name="pack" value="{{ pack.id }}" checked> {{ pack.name }} <span class="muted">({{ pack.questions.count }} questions)</span></label>{% empty %}<p>Aucune collection avec des questions n’est disponible.</p>{% endfor %}
+  </fieldset>
+  <label for="round-count">Nombre de manches</label><input type="number" id="round-count" min="1" max="{{ packs|length }}" value="1">
+  <label for="question-count">Nombre de questions par manche</label><input type="number" id="question-count" min="1" max="100" value="3">
+  <button id="start" {% if not packs %}disabled{% endif %}>Créer la partie de test</button>
+</div>
+<div id="screens" hidden><p>Dans l’écran meneur, cliquez sur « Commencer ». Utilisez ensuite l’écran joueur pour tourner la roulette et répondre.</p><button id="restart">Préparer une autre partie</button><div class="test-screens"><section><h2>Écran meneur</h2><iframe id="host-frame" title="Écran du meneur"></iframe></section><section><h2>Écran joueur</h2><iframe id="player-frame" title="Écran du joueur fictif"></iframe></section></div></div>
+<p id="error" class="error" role="alert"></p>
+{% include 'game/script.html' %}
+<style>main{max-width:1600px}.test-screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}.test-screens iframe{width:100%;height:80vh;min-height:560px;border:1px solid #6c5d87;border-radius:12px;background:#100d20}@media(max-width:800px){.test-screens{grid-template-columns:1fr}}</style>
+<script>
+const roundCount=document.getElementById('round-count');
+const selected=()=>[...document.querySelectorAll('input[name="pack"]:checked')].map(el=>Number(el.value));
+document.querySelectorAll('input[name="pack"]').forEach(el=>el.addEventListener('change',()=>{const n=selected().length;roundCount.max=n;roundCount.value=n?Math.min(Number(roundCount.value)||1,n):0}));
+document.getElementById('start').onclick=async()=>{const button=document.getElementById('start');button.disabled=true;try{const host=await post('/api/create/',{packs:selected(),round_count:Number(roundCount.value),question_count:Number(document.getElementById('question-count').value)});const player=await post('/api/join/',{code:host.code,name:'Joueur test'});sessionStorage.setItem('host',JSON.stringify(host));sessionStorage.setItem('player',JSON.stringify(player));document.getElementById('host-frame').src='/master/?test=1';document.getElementById('player-frame').src='/play/?test=1';document.getElementById('setup').hidden=true;document.getElementById('screens').hidden=false}catch(e){showError(e)}finally{button.disabled=false}};
+document.getElementById('restart').onclick=()=>{document.getElementById('host-frame').removeAttribute('src');document.getElementById('player-frame').removeAttribute('src');sessionStorage.removeItem('host');sessionStorage.removeItem('player');document.getElementById('screens').hidden=true;document.getElementById('setup').hidden=false};
+</script>{% endblock %}

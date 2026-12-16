@@ -1,0 +1,4 @@
+.git
+.godot
+web/node_modules
+**/*.import

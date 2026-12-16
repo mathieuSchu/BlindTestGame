@@ -1,0 +1,30 @@
+﻿{% extends 'game/base.html' %}{% block content %}
+<a href="/">← Accueil</a><h1>Maître du jeu</h1>
+<div id="setup" class="card">
+  <h2>Préparer la partie</h2>
+  <p>Activez les collections à utiliser. Chaque collection sélectionnée peut devenir une manche.</p>
+  <fieldset><legend>Collections disponibles</legend>
+  {% for pack in packs %}<label class="pack-option"><input type="checkbox" name="pack" value="{{ pack.id }}" checked> {{ pack.name }} <span class="muted">({{ pack.questions.count }} questions)</span></label>{% empty %}<p>Aucune collection disponible.</p>{% endfor %}
+  </fieldset>
+  <label for="round-count">Nombre de manches</label><input type="number" id="round-count" min="1" max="{{ packs|length }}" value="{{ packs|length }}">
+  <label for="question-count">Nombre de questions par manche</label><input type="number" id="question-count" min="1" max="100" value="3">
+  <p>Avant chaque manche, un joueur désigné tourne la roulette et choisit une collection. Chaque manche contient au maximum le nombre de questions demandé, selon les questions disponibles.</p>
+  <button id="create">Créer la partie</button>
+</div>
+<div id="game" hidden><div class="card"><p>Les joueurs rejoignent <strong id="joinurl"></strong> avec le code</p><div class="code" id="code"></div><p id="status"></p><button id="next">Commencer</button> <button id="reveal" hidden>Afficher la réponse</button></div><div id="roulette" class="card" hidden><div class="wheel" aria-hidden="true">✦</div><h2 id="roulette-title"></h2><div id="roulette-options" class="grid"></div></div><div id="question" class="card" hidden><h2 id="text"></h2><div id="media"></div><div id="answers" class="grid"></div></div><div class="card"><h2>Classement</h2><ol id="players"></ol></div><button id="new-game" {% if request.GET.test %}hidden{% endif %}>Préparer une nouvelle partie</button></div><p class="error" id="error"></p>{% include 'game/script.html' %}
+<script>
+let creds=JSON.parse(sessionStorage.getItem('host')||'null'), lastMedia='';
+document.getElementById('joinurl').textContent=location.origin+'/play/';
+const roundCount=document.getElementById('round-count');
+function selectedPacks(){return [...document.querySelectorAll('input[name="pack"]:checked')].map(el=>Number(el.value))}
+document.querySelectorAll('input[name="pack"]').forEach(el=>el.addEventListener('change',()=>{let count=selectedPacks().length;roundCount.max=count;roundCount.value=count?Math.min(Number(roundCount.value)||1,count):0}));
+async function start(){try{creds=await post('/api/create/',{packs:selectedPacks(),round_count:Number(roundCount.value),question_count:Number(document.getElementById('question-count').value)});sessionStorage.setItem('host',JSON.stringify(creds));lastMedia='';refresh()}catch(e){showError(e)}}
+document.getElementById('create').onclick=start;
+document.getElementById('new-game').onclick=()=>{creds=null;sessionStorage.removeItem('host');document.getElementById('game').hidden=true;document.getElementById('setup').hidden=false};
+async function control(action){try{await post('/api/control/',{...creds,action});refresh()}catch(e){showError(e)}}
+document.getElementById('next').onclick=()=>control('next');document.getElementById('reveal').onclick=()=>control('reveal');
+async function refresh(){if(!creds)return;try{let s=await getState(creds);document.getElementById('setup').hidden=true;document.getElementById('game').hidden=false;document.getElementById('code').textContent=s.code;document.getElementById('status').textContent=s.phase==='lobby'?`En attente des joueurs · ${s.round_total} manche(s)`:s.phase==='finished'?'Partie terminée':s.roulette?`Manche ${s.index < 0 ? 1 : (s.rounds_played+1)} / ${s.round_total}`:`Manche ${s.round.number} / ${s.round_total} · ${s.round.name} · Question ${s.round.question} / ${s.round.total} · ${s.answered} réponse(s)`;document.getElementById('next').hidden=!['lobby','reveal'].includes(s.phase);document.getElementById('next').textContent=s.phase==='lobby'?'Commencer':!s.round?'Question suivante':s.round.question===s.round.total?(s.round.number===s.round_total?'Terminer la partie':'Manche suivante'):'Question suivante';document.getElementById('reveal').hidden=s.phase!=='question';let wheel=document.getElementById('roulette');wheel.hidden=!s.roulette;if(s.roulette){document.getElementById('roulette-title').textContent=s.phase==='roulette_spin'?`${s.roulette.player}, à toi de tourner la roulette !`:`${s.roulette.player}, choisis ta manche !`;let options=document.getElementById('roulette-options');options.replaceChildren(...s.roulette.options.map(o=>{let el=document.createElement('div');el.className='choice option-display';el.textContent=o.name;return el}));wheel.querySelector('.wheel').classList.toggle('spinning',s.phase==='roulette_spin')}renderPlayers(s.players);let box=document.getElementById('question');box.hidden=!s.question;if(s.question){document.getElementById('text').textContent=s.question.text;renderAnswers(s.question,false);if(lastMedia!==String(s.index)){lastMedia=String(s.index);let media=document.getElementById('media');media.replaceChildren();for(let kind of ['image','audio','video'])if(s.question[kind]){let el=document.createElement(kind==='image'?'img':kind);el.src=s.question[kind];if(kind!=='image')el.controls=true;media.append(el)}}}}catch(e){showError(e)}}
+refresh();setInterval(refresh,1500);
+</script>{% endblock %}
+
+
