@@ -1,4 +1,4 @@
-# BlindTestGame — fonctionnement d’une partie
+﻿# BlindTestGame — fonctionnement d’une partie
 
 L’animateur pilote la partie dans Godot 4.4 sur l’écran commun. Les joueurs utilisent le navigateur de leur téléphone comme télécommande. Godot garde les questions, le chronomètre et les scores.
 
@@ -12,7 +12,7 @@ L’animateur pilote la partie dans Godot 4.4 sur l’écran commun. Les joueurs
 
 ## Reconnexion
 
-Le navigateur conserve un identifiant de session. Sans cet identifiant, saisir le même pseudo depuis la même IP pour reprendre une place déconnectée. Le relais compare l’adresse réseau qu’il reçoit, pas une adresse déclarée par le téléphone. Plusieurs joueurs peuvent partager une IP avec des pseudos distincts. Dans le salon, la place est réservée 30 secondes ; en partie, elle reste disponible jusqu’à la déconnexion de Godot. Redémarrer le relais efface les sessions.
+Le navigateur conserve un identifiant de session. Sans cet identifiant, saisir le même pseudo depuis la même IP pour reprendre une place déconnectée. Le relais compare l’adresse réseau qu’il reçoit, pas une adresse déclarée par le téléphone. Plusieurs joueurs peuvent partager une IP avec des pseudos distincts. Dans le salon, la place est réservée 30 secondes ; en partie, elle reste disponible tant que la même instance de Godot tourne. Après une coupure ou un redémarrage du relais, Godot renvoie les joueurs, la phase, le choix de thème ou la question et les réponses déjà reçues. Le chronomètre continue pendant la coupure. Si la question est encore ouverte et que Godot n’a pas reçu la réponse, le joueur peut répondre à nouveau. Fermer Godot efface les sessions.
 
 Utiliser sur un réseau de confiance : Docker ou un routeur peut masquer plusieurs téléphones derrière une adresse commune. IP et pseudo ne constituent pas une authentification sûre.
 

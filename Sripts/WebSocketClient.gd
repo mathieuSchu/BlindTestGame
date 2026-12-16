@@ -1,14 +1,14 @@
 extends Node
 
-# The port we will listen to.
 const PORT = 8081
-
-# Our TCP Server instance.
 var tcp_server = TCPServer.new()
 var socket := WebSocketPeer.new()
-# Our connected peers list.
-
-var last_peer_id := 1
+var connected := false
+var phase := "lobby"
+var prompt := {"type": "wait"}
+var question_id := 0
+var answered := {}
+var sessions := {}
 
 func _ready() -> void:
 	SignalInt.selection.connect(_emit_selection)
@@ -16,86 +16,92 @@ func _ready() -> void:
 	SignalInt.send_question.connect(_emit_question)
 	SignalInt.wait.connect(_emit_wait)
 
-func _process(_delta):
-	while tcp_server.is_connection_available():
-		print("Connection")
-		var conn: StreamPeerTCP = tcp_server.take_connection()
-		assert(conn != null)
-		socket.accept_stream(conn)
-		SignalInt.emite("signal_conn",0)
-	# Iterate over all connected peers using "keys()" so we can erase in the loop
-	
-	socket.poll()
+func start_server():
+	if tcp_server.listen(PORT) != OK:
+		push_error("Port WebSocket indisponible")
+		set_process(false)
 
-	var peer_state = socket.get_ready_state()
-	if peer_state == WebSocketPeer.STATE_OPEN:
-		while socket.get_available_packet_count():
-			var data = 	JSON.parse_string(socket.get_packet().get_string_from_ascii())
+func _process(_delta):
+	socket.poll()
+	while tcp_server.is_connection_available():
+		var conn = tcp_server.take_connection()
+		if socket.get_ready_state() == WebSocketPeer.STATE_OPEN:
+			conn.disconnect_from_host()
+			continue
+		socket = WebSocketPeer.new()
+		socket.heartbeat_interval = 5.0
+		connected = false
+		socket.accept_stream(conn)
+	if socket.get_ready_state() != WebSocketPeer.STATE_OPEN:
+		return
+	if not connected:
+		connected = true
+		if Global.current_state == Global.State.CONNECTION_SERVE:
+			SignalInt.signal_conn.emit()
+		send_massage({"type": "sync", "phase": phase, "prompt": prompt,
+			"answered": answered, "sessions": sessions})
+	while socket.get_available_packet_count():
+		var data = JSON.parse_string(socket.get_packet().get_string_from_utf8())
+		if data is Dictionary:
 			message_recive(data)
+
 func _exit_tree() -> void:
 	socket.close()
 	tcp_server.stop()
-	
 
 func _on_pressed() -> void:
-	var dic={}
-	dic["type"] = "setState"
-	dic["state"] = "locked"
-	send_massage(dic)
+	_emit_global_stat("locked")
 
-func send_massage(dic:Dictionary) -> void:
-	var json_text = JSON.stringify(dic, "\t")
-	socket.send_text(json_text)
-func message_recive(data)->void:
-	var type = data.type
-	if type == "join":
-		var name = data.player.name
-		var id = data.id
-		SignalInt.emite("signal_join",2,id,data.player)
-		print("Join : ",name, " id : ",id)
-	if type == "leave":
-		var id = data.id
-		SignalInt.emite("signal_leave",1,id)
-		print("Leave : ",id)
-	if type == "playerAnswer":
-		var id = data.id
-		var value = data.answer
-		print("playerAnswer : ",id," ; ",value)
-		if Global.current_state == Global.State.SELECTE:
-			SignalInt.emite("signal_answer_s",1,value)
-		elif Global.current_state == Global.State.MANCHE:
-			SignalInt.emite("signal_answer_q",2,id,value)
-		
-		
-		
-func start_server():
-	# Start listening on the given port.
-	if tcp_server.listen(PORT) != OK:
-		print("Unable to start server.")
-		set_process(false)
-		
-		
-func _emit_selection(id,nb_answer)->void:
-	var data : Dictionary
-	data.type = "selection"
-	data.id = id
-	data.numChoices = nb_answer
-	send_massage(data)
-	
-func _emit_global_stat(state)->void:
-	var data : Dictionary
-	data.type = "setState"
-	data.state = state
-	send_massage(data)
-	
-func _emit_question(nb_ans)->void:
-	var data : Dictionary
-	data.type = "question"
-	data.numChoices = nb_ans
-	send_massage(data)
-	
-func _emit_wait()->void:
-	var data : Dictionary
-	data.type = "wait"
-	send_massage(data)
-	
+func send_massage(data: Dictionary) -> void:
+	if socket.get_ready_state() == WebSocketPeer.STATE_OPEN:
+		socket.send_text(JSON.stringify(data))
+
+func message_recive(data: Dictionary) -> void:
+	var id = data.get("id", "")
+	match data.get("type"):
+		"join":
+			if phase != "lobby" or sessions.has(id):
+				return
+			sessions[id] = {"name": data.player.name, "icone": data.player.icone,
+				"ip": data.ip, "digest": data.digest}
+			SignalInt.signal_join.emit(id, data.player)
+		"identity":
+			if sessions.has(id):
+				sessions[id].ip = data.ip
+				sessions[id].digest = data.digest
+		"leave":
+			if phase == "lobby" and sessions.erase(id):
+				SignalInt.signal_leave.emit(id)
+		"playerAnswer":
+			if not sessions.has(id) or answered.has(id) or prompt.type == "wait":
+				return
+			if data.get("questionId") != question_id or data.answer < 0 or data.answer >= prompt.numChoices:
+				return
+			if prompt.type == "selection" and prompt.id == id and Global.current_state == Global.State.SELECTE:
+				answered[id] = true
+				SignalInt.signal_answer_s.emit(int(data.answer))
+			elif prompt.type == "question" and Global.current_state == Global.State.MANCHE:
+				answered[id] = true
+				SignalInt.signal_answer_q.emit(id, int(data.answer))
+
+func _emit_selection(id, nb_answer) -> void:
+	_open_prompt({"type": "selection", "id": id, "numChoices": nb_answer})
+
+func _emit_question(nb_ans) -> void:
+	_open_prompt({"type": "question", "numChoices": nb_ans})
+
+func _open_prompt(data: Dictionary) -> void:
+	question_id += 1
+	answered.clear()
+	prompt = data
+	prompt.questionId = question_id
+	send_massage(prompt)
+
+func _emit_global_stat(state) -> void:
+	phase = state
+	prompt = {"type": "wait"}
+	send_massage({"type": "setState", "state": state})
+
+func _emit_wait() -> void:
+	prompt = {"type": "wait"}
+	send_massage(prompt)

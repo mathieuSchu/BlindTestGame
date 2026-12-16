@@ -1,4 +1,5 @@
 ﻿let ws;
+let questionId;
 let clientId = localStorage.getItem("clientId");
 let hasAnsweredCurrentQuestion = false;
 const availableAvatars = ['🐮', '🎸', '🍉', '❄️', '🎷', '🏎️', '🦖', '🥝'];
@@ -28,11 +29,12 @@ function connect() {
       case "nameTaken": return login("Ce pseudo est déjà connecté sur cette IP.");
       case "cantJoin": return login("Partie en cours. Vérifie ton pseudo et ton réseau.");
       case "restore":
+        questionId = data.player.personal_state.questionId;
         clientId = data.clientId;
         localStorage.setItem("clientId", clientId);
         updateHeaderDispay(data.player.name, data.player.icone);
         return displayRound(data.player.personal_state.type, data.player.personal_state.value);
-      default: displayRound(data.type, data.numChoices);
+      default: questionId = data.questionId; displayRound(data.type, data.numChoices);
     }
   };
 }
@@ -89,7 +91,7 @@ function sendAnswer(choice) {
   if (ws && ws.readyState === WebSocket.OPEN && !hasAnsweredCurrentQuestion) 
   {
 
-    ws.send(JSON.stringify({ type: "answer", answer: choice,time :0}));
+    ws.send(JSON.stringify({ type: "answer", answer: choice, questionId}));
   }
 }
 
