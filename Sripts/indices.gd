@@ -61,7 +61,6 @@ func update_state():
 			panel.hide()
 			Global.finish_round(played_clues, true)
 			load_res()
-			$Btn_next.show()
 			step = Step.END
 		Step.END:
 			on_enter_end()

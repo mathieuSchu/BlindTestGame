@@ -8,7 +8,7 @@ L’animateur pilote la partie dans Godot 4.4 sur l’écran commun. Les joueurs
 2. Sélectionner les thèmes et régler la partie. Valeurs initiales du [script global](Sripts/global.gd) : **5 manches, 10 questions par manche, 30 secondes par question**. Prévoir au moins un thème distinct par manche.
 3. Valider la configuration. Godot ouvre alors son serveur WebSocket sur le port **8081**.
 4. Sur le même PC, lancer `docker compose up -d --build` à la racine du projet avec Docker Desktop. Le relais sert les joueurs sur le port **3000** et contacte Godot via `host.docker.internal:8081`. Il peut démarrer avant Godot : il réessaie toutes les deux secondes. Pour l’arrêter : `docker compose down`. Alternative sans Docker : depuis [web](web/), lancer `npm ci` puis `npm start` à la place du conteneur.
-5. Sur le même réseau, scanner le QR code ou ouvrir `http://IP_DU_PC:3000/`. Vérifier que les joueurs apparaissent à l’écran avant de démarrer : la sélection tire un joueur au hasard.
+5. Sur le même Wi-Fi, scanner le QR code ou saisir l’adresse affichée juste dessous. Si le PC possède plusieurs interfaces, « Changer de réseau » fait défiler les adresses et régénère le QR code. Si le PC était hors ligne, le reconnecter puis cliquer sur « Actualiser le réseau ». Vérifier les pseudos dans le salon avant de cliquer sur « Lancer la partie ».
 
 ## Interface joueur
 
@@ -30,8 +30,8 @@ Utiliser sur un réseau de confiance : Docker ou un routeur peut masquer plusieu
 2. **Choix du thème.** Godot tire un joueur au sort et lui propose jusqu’à trois thèmes distincts parmi ceux qui restent. Le dernier est masqué par des points d’interrogation. Une fois le choix fait, le jeu révèle le thème mystère et souligne la sélection. L’animateur passe à la manche.
 3. **Question.** Le fichier du thème détermine le mode : extrait musical en blind test (BT) ou question à choix multiples (QCM). Le jeu tire les questions sans répétition dans la manche. L’animateur fait avancer la présentation et ouvre les réponses chronométrées.
 4. **Réponses.** Les joueurs appuient sur le bouton correspondant à leur choix. Godot compare chaque réponse à la solution. Quand toutes les réponses attendues sont reçues ou que le temps expire, le jeu montre la correction. L’animateur passe à la suite.
-5. **Fin de manche.** Le jeu présente les scores de la manche et retire le thème joué. Le score de manche repart à zéro au début de la suivante ; le total de chaque joueur est conservé.
-6. **Fin de partie.** Après la dernière manche, Godot classe les joueurs par score cumulé décroissant.
+5. **Fin de manche.** Le classement est trié par points de la manche, bonus inclus. Le total cumulé apparaît à droite. « Précédent » et « Suivant » changent de page (sept joueurs par page) ; « Continuer » quitte les résultats et retire le thème joué.
+6. **Fin de partie.** Révéler les places du podium dans l’ordre inverse, ou passer directement à « Classement complet ». Les ex æquo partagent la même place. Le classement final est trié par total cumulé ; « Revoir le podium » revient aux places déjà révélées.
 
 ## Nouveaux questionnaires
 

@@ -1,45 +1,20 @@
 shader_type canvas_item;
-uniform int NB = 10;
-uniform int Size = 10;
-uniform float VITESSE = 10;
+render_mode unshaded;
 
-void vertex() {
-	// Called for every vertex the material is visible on.
-}
-float rand_from_int(int i) {
-    return fract(sin(float(i) * 12.9898) * 4358.5453);
-}
-vec4 func_creat_ob(sampler2D tex,vec2 uv,float time1,float time2,int size){
-	float fact_size=10.0/float(size);
-	float x =mod(time1,1.0)*4.0*fact_size-1.0*fact_size;
-	float y =sin(time2)*3.0*fact_size;
-	vec2 shifted_uv = uv*10.0*fact_size-vec2(y,x)*3.0;
-	vec4 clone_color = texture(tex, shifted_uv);
-	return clone_color;
-}
-vec4 gen_all_floc(sampler2D tex,vec2 uv,float time,int nb)
-{
-	vec4 ob_b=vec4(0,0,0,-1);
-	for(int i = 0;i<=nb;i++)
-	{
-		float vitesse=VITESSE/10.0; 
-		float t= time*vitesse+rand_from_int(i)*100.0;
-		vec4 ob= func_creat_ob(tex,uv,t,t,Size);
-		if(ob.a>ob_b.a)
-		{
-			ob_b=ob;
-		}
-	}
-	return ob_b;
+float snow(vec2 uv, float density, float speed) {
+	vec2 p = uv * vec2(1.778, 1.0) * density;
+	p.y -= TIME * speed;
+	p.x += 0.18 * sin(TIME * 0.45 + p.y);
+	vec2 cell = floor(p);
+	vec2 seed = fract(sin(vec2(dot(cell, vec2(41.3,17.1)),dot(cell,vec2(23.7,61.5)))) * 4321.0);
+	vec2 d = fract(p) - 0.15 - 0.7 * seed;
+	return (1.0 - smoothstep(0.006, 0.026, length(d))) * seed.x;
 }
 
 void fragment() {
-
-    //COLOR = vec4(r,g,b,a);
-	COLOR = gen_all_floc(TEXTURE,UV,TIME,NB);
+	vec3 base = mix(vec3(0.031,0.231,0.224), vec3(0.024,0.18,0.188), UV.y);
+	float glow = 1.0 - smoothstep(0.0, 0.72, length(UV - vec2(0.5,0.32)));
+	vec3 sky = mix(base, vec3(0.078,0.376,0.329), glow);
+	sky += vec3(0.83,1.0,0.96) * (snow(UV, 6.0, 0.15)*0.65 + snow(UV, 11.0, 0.19)*0.42);
+	COLOR = vec4(sky,1.0);
 }
-
-//void light() {
-	// Called for every pixel for every light affecting the CanvasItem.
-	// Uncomment to replace the default light processing function with this one.
-//}

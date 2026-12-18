@@ -5,7 +5,6 @@ extends Node2D
 @onready var b_start:Button= $"Start-game"
 @onready var bg = $background
 @onready var conf = $Configuration
-@onready var qr :QRCodeRect= $QRCodeRect
 @onready var intro_m :AudioStreamPlayer =$intro/musique
 
 
@@ -105,12 +104,33 @@ func on_enter_wait()->void:
 	update_state(0)	
 func on_enter_intro()->void:
 	print(" Main Intro")
+	get_window().title = "Grand jeu de Noël 2026"
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#ffda94")
+	style.set_corner_radius_all(26)
+	style.content_margin_left = 28
+	style.content_margin_right = 28
+	style.content_margin_top = 10
+	style.content_margin_bottom = 10
+	b_next.add_theme_stylebox_override("normal",style)
+	var hover = style.duplicate()
+	hover.bg_color = Color("#ffe8b9")
+	b_next.add_theme_stylebox_override("hover", hover)
+	b_next.add_theme_stylebox_override("pressed", style)
+	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		b_next.add_theme_color_override(state, Color("#073936"))
+	b_next.add_theme_font_size_override("font_size",21)
+	b_next.text = "Commencer"
+	b_next.size = Vector2(224,54)
 	$intro.visible=true
 	intro_m.play()
 	
 	
 func on_enter_config()->void:
 	$intro.visible=false 
+	b_next.text = "Continuer"
+	b_next.position = Vector2(20,580) * b_next.scale
+	b_next.reset_size()
 	print(" Main Config")
 	conf.show_list_manche(list_manche)
 	conf.visible=true
@@ -130,26 +150,17 @@ func on_enter_connection_serve()->void:
 	
 func on_enter_connection_client()->void:
 	print(" Main Connection client")
-	var ip := get_local_ip()
-	var url ="http://%s:3000/" % ip
-	var bytes := PackedByteArray() 
-	for c in url.to_ascii_buffer():
-		bytes.append(c)
-	qr.set_data(url)
-	qr.visible=true
-	b_start.visible=true
-	boule_scene.visible=true
+	boule_scene.open_lobby(b_start)
+	update_size()
 	
 	
 func on_enter_selecte()->void:
 	if $intro:
 		$intro.free()
 	if boule_scene:
-		boule_scene.free()
-	if qr:
-		qr.free()
-		
-	b_start.visible = false
+		boule_scene.hide()
+		boule_scene.queue_free()
+
 	SignalInt.emite("state",1,"selection")
 	print(" Main Selecte")
 	start_selection()
@@ -204,14 +215,14 @@ func _recived_conn()->void:
 	update_state(0)
 func _recived_join(id,player)->void:
 	if not Global.list_player.has(id):
-		boule_scene.add_boule(player.name,player.icone)
+		boule_scene.add_boule(id,player.name,player.icone)
 		player.global_score=0
 		player.local_score=0
 		Global.list_player.set(id,player)
 		print("Add to liste player : ",id)
 func _recived_leave(id)->void:
 	if Global.list_player.has(id):
-		boule_scene.delete_boule(Global.list_player[id].name)
+		boule_scene.delete_boule(id)
 		Global.list_player.erase(id)
 		print("Add to liste player : ",id)
 func _recived_end_selection(choose)->void:
@@ -311,25 +322,17 @@ func update_size()->void:
 	
 	b_next.scale=scale
 	b_next.position=Vector2(20,580)*scale
+	if Global.current_state == Global.State.INTRO:
+		b_next.position = Vector2(464,421) * scale
 	
-	b_start.scale=scale
-	b_start.position=Vector2(273,429)*scale
-	if boule_scene:
-		boule_scene.scale=scale
-		boule_scene.position=Vector2(170,60)*scale
+	if is_instance_valid(boule_scene):
+		var ratio = minf(scale.x,scale.y)
+		boule_scene.scale = Vector2.ONE * ratio
+		boule_scene.position = (w_size - Global.BASE_RESOLUTION * ratio) / 2
 	if conf:
 		conf.scale=scale
 		conf.position=Vector2(550,389)*scale
-	if qr:
-		qr.scale=scale
-		qr.position=Vector2(911,411)*scale
-	
-func get_local_ip() -> String:
-	for ip in IP.get_local_addresses():
-		if ip.begins_with("192.") or ip.begins_with("10.") or ip.begins_with("172."):
-			return ip
-	return "10.0.0.25"
-	
+
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("end_game"):
 		Global.ENDGAME=true
