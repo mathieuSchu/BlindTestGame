@@ -115,7 +115,7 @@ func load_questions(path_manche)->void:
 		else:
 			push_error("JSON invalide !")
 	list_q=generate_unique_numbers(questions.questions.size(),questions.questions.size())
-	MAX_QUESTION=min(Global.nb_question,list_q.size()-4)
+	MAX_QUESTION=min(Global.nb_question,list_q.size())
 func generate_unique_numbers(count: int, max_value: int) -> Array:
 	var numbers = []
 	var pool = []
@@ -143,7 +143,7 @@ func add_question()->void:
 	add_child(question)
 	question.set_text(q.question.text)
 	var path="res://Question/audio/"+q.question.audio
-	question.set_audio(path)
+	question.set_audio(path, true)
 	
 	
 func add_answers()->void:
@@ -151,17 +151,22 @@ func add_answers()->void:
 	var answer_scene=load("res://Scene/Answer_type.tscn")
 	answers = answer_scene.instantiate()
 	add_child(answers)
-	id_answers = list_q.slice(0,4)
-	id_answers.shuffle()
 	var id_true_answer=list_q[0]
-	for i in 4:
+	# Les titres déjà joués restent disponibles comme fausses réponses.
+	var alternatives = range(q.size())
+	alternatives.erase(id_true_answer)
+	alternatives.shuffle()
+	id_answers = alternatives.slice(0,3)
+	id_answers.append(id_true_answer)
+	id_answers.shuffle()
+	for i in id_answers.size():
 		if id_answers[i] == id_true_answer:
 			good_answer = i
 		var text = q[id_answers[i]].answer
 		answers.set_text(i,text)
-	answers.set_visiblity(4,true)
+	answers.set_visiblity(id_answers.size(),true)
 	answers.update_pos()
-	SignalInt.emite("send_question",1,4)
+	SignalInt.emite("send_question",1,id_answers.size())
 	
 func true_answers()->void:
 	for i in id_answers.size():

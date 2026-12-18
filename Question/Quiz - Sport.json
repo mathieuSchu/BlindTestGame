@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "Quel tournoi du Grand Chelem est passé du gazon au dur en 1988 ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Open d’Australie",
+        "US Open",
+        "Roland-Garros",
+        "Wimbledon"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel pays a remporté la toute première Coupe du monde masculine de football en 1930 ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Uruguay",
+        "Argentine",
+        "Brésil",
+        "Italie"
+      ]
+    },
+    {
+      "question": {
+        "text": "Que récompense le maillot vert du Tour de France ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Classement par points",
+        "Meilleur grimpeur",
+        "Meilleur jeune",
+        "Classement par équipes"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle ville suisse a organisé les Jeux olympiques d’hiver de 1928 et de 1948 ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Saint-Moritz",
+        "Davos",
+        "Lausanne",
+        "Gstaad"
+      ]
+    },
+    {
+      "question": {
+        "text": "En hockey sur glace, comment appelle-t-on le fait de marquer trois buts dans un même match ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Coup du chapeau",
+        "Blanchissage",
+        "Dégagement interdit",
+        "Tour du poteau"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle équipe la Suisse a-t-elle éliminée aux tirs au but en huitièmes de finale de l’Euro 2020 ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "France",
+        "Italie",
+        "Espagne",
+        "Portugal"
+      ]
+    },
+    {
+      "question": {
+        "text": "Le décathlon masculin en plein air se termine par un 1 500 mètres.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "Roger Federer a remporté plus de titres en simple à Roland-Garros qu’à l’Open d’Australie.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "En quelle année le marathon olympique de Londres a-t-il été couru sur 42,195 km pour la première fois ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1908,
+      "min": 1900,
+      "max": 1910
+    },
+    {
+      "question": {
+        "text": "En quelle année Roger Federer est-il né ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1981,
+      "min": 1975,
+      "max": 1985
+    },
+    {
+      "question": {
+        "text": "Dans ce sport joué en 21 points, quel score tranche la manche après 29 partout ?",
+        "image": "illustrations/sport-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "30",
+        "31",
+        "32",
+        "33"
+      ]
+    },
+    {
+      "question": {
+        "text": "Comment appelle-t-on la zone circulaire que les joueurs visent avec cet objet ?",
+        "image": "illustrations/sport-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Maison",
+        "Butte",
+        "Cible de fond",
+        "Enclos"
+      ]
+    },
+    {
+      "question": {
+        "text": "En boxe anglaise, quel coup remonte de bas en haut vers le menton ?",
+        "image": "illustrations/sport-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Uppercut",
+        "Jab",
+        "Direct",
+        "Crochet horizontal"
+      ]
+    },
+    {
+      "question": {
+        "text": "Au tennis de table, à 10 partout, le service change après chaque point.",
+        "image": "illustrations/sport-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "En quelle année Maradona a-t-il marqué le but de la « main de Dieu » en Coupe du monde de football ?",
+        "image": "illustrations/sport-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1986,
+      "min": 1980,
+      "max": 1990
+    }
+  ]
+}

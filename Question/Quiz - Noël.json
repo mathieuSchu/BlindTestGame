@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "Quelle plante des fêtes est un hémiparasite qui pousse sur les branches d’autres arbres ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Gui",
+        "Houx",
+        "Poinsettia",
+        "Lierre"
+      ]
+    },
+    {
+      "question": {
+        "text": "De quelle ville italienne le pandoro est-il originaire ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Vérone",
+        "Milan",
+        "Naples",
+        "Turin"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel instrument donne son timbre cristallin à la Danse de la fée Dragée de Casse-Noisette ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Célesta",
+        "Clavecin",
+        "Marimba",
+        "Glockenspiel"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel auteur a créé le personnage d’Ebenezer Scrooge ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Charles Dickens",
+        "Oscar Wilde",
+        "Lewis Carroll",
+        "Mark Twain"
+      ]
+    },
+    {
+      "question": {
+        "text": "Qui interprète le duo Fairytale of New York avec les Pogues ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Kirsty MacColl",
+        "Sinéad O’Connor",
+        "Annie Lennox",
+        "Kate Bush"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle ville européenne la famille de Kevin rejoint-elle dans le premier Maman, j’ai raté l’avion ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Paris",
+        "Londres",
+        "Rome",
+        "Madrid"
+      ]
+    },
+    {
+      "question": {
+        "text": "Saint Nicolas a été évêque de Myre, sur le territoire de l’actuelle Turquie.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "Le chant Douce nuit a été interprété pour la première fois en Suisse.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "En quelle année les Pogues et Kirsty MacColl ont-ils sorti Fairytale of New York en single ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1987,
+      "min": 1980,
+      "max": 1990
+    },
+    {
+      "question": {
+        "text": "En quelle année est sorti le film d’animation L’Étrange Noël de monsieur Jack aux États-Unis ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1993,
+      "min": 1990,
+      "max": 2000
+    },
+    {
+      "question": {
+        "text": "Dans La Reine des neiges, comment se nomme le personnage dont le nez est illustré ici ?",
+        "image": "illustrations/noel-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Olaf",
+        "Sven",
+        "Kristoff",
+        "Hans"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle particularité distingue le renne des autres cervidés chez la plupart des populations ?",
+        "image": "illustrations/noel-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Les femelles portent des bois",
+        "Les bois sont permanents",
+        "Les mâles n’ont pas de bois",
+        "Les bois sont creux"
+      ]
+    },
+    {
+      "question": {
+        "text": "Sous quel titre la chanson évoquée par ces cloches et ce traîneau a-t-elle été publiée en 1857 ?",
+        "image": "illustrations/noel-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "The One Horse Open Sleigh",
+        "Silver Bells",
+        "Sleigh Ride",
+        "Winter Wonderland"
+      ]
+    },
+    {
+      "question": {
+        "text": "L’épicéa commun, souvent vendu comme sapin de Noël, appartient au genre botanique Abies.",
+        "image": "illustrations/noel-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "En quelle année est sorti aux États-Unis le film La Course au jouet, où un père cherche un cadeau introuvable ?",
+        "image": "illustrations/noel-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1996,
+      "min": 1990,
+      "max": 2000
+    }
+  ]
+}

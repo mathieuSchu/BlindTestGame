@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "Qui a composé la musique du film Titanic de James Cameron ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "James Horner",
+        "Hans Zimmer",
+        "John Williams",
+        "Alan Silvestri"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle actrice incarne Donna dans le film Mamma Mia! de 2008 ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Meryl Streep",
+        "Julie Walters",
+        "Amanda Seyfried",
+        "Christine Baranski"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel acteur joue le père d’Indiana Jones dans La Dernière Croisade ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Sean Connery",
+        "Roger Moore",
+        "Michael Caine",
+        "Clint Eastwood"
+      ]
+    },
+    {
+      "question": {
+        "text": "Qui a composé la majeure partie de la musique du Fabuleux Destin d’Amélie Poulain ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Yann Tiersen",
+        "Alexandre Desplat",
+        "Éric Serra",
+        "Vladimir Cosma"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle vitesse en miles par heure doit atteindre la DeLorean pour voyager dans le temps ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "88",
+        "77",
+        "99",
+        "66"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel duo a réalisé Intouchables ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Nakache et Toledano",
+        "Jeunet et Caro",
+        "Les frères Dardenne",
+        "Les frères Coen"
+      ]
+    },
+    {
+      "question": {
+        "text": "Shrek a remporté le tout premier Oscar du meilleur film d’animation.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "Dans Matrix, la pilule bleue permet à Neo de découvrir le monde réel.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "Combien d’Oscars le film Titanic de James Cameron a-t-il remportés ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 11,
+      "min": 5,
+      "max": 15
+    },
+    {
+      "question": {
+        "text": "En quelle année La vie est belle de Roberto Benigni a-t-il reçu le Grand Prix du Festival de Cannes ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1998,
+      "min": 1990,
+      "max": 2000
+    },
+    {
+      "question": {
+        "text": "Dans le film évoqué ici, quel est le nom du diamant bleu de Rose ?",
+        "image": "illustrations/cinema-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Le Cœur de l’Océan",
+        "Le Bleu de France",
+        "L’Étoile de la mer",
+        "Le Diamant Hope"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel écrivain a signé le roman à l’origine du film de Spielberg illustré ici ?",
+        "image": "illustrations/cinema-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Michael Crichton",
+        "Stephen King",
+        "Isaac Asimov",
+        "Arthur C. Clarke"
+      ]
+    },
+    {
+      "question": {
+        "text": "Comment s’appelle le critique gastronomique du film suggéré par ces indices ?",
+        "image": "illustrations/cinema-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Anton Ego",
+        "Auguste Gusteau",
+        "Alfredo Linguini",
+        "Skinner"
+      ]
+    },
+    {
+      "question": {
+        "text": "Dans la version originale du Roi Lion de 1994, Jeremy Irons prête sa voix à Mufasa.",
+        "image": "illustrations/cinema-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "À combien d’images par seconde tourne traditionnellement un film de cinéma sonore en vitesse normale ?",
+        "image": "illustrations/cinema-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 24,
+      "min": 20,
+      "max": 30
+    }
+  ]
+}

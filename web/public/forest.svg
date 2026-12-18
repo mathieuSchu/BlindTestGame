@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 180">
+ <defs><path id="pine" d="M0 0l-17 42 9-4-19 35 13-4-23 42h74L14 69l13 4L8 38l9 4Z"/></defs>
+ <g fill="#135049">
+  <use href="#pine" transform="translate(68 60) scale(.8)"/><use href="#pine" x="104" y="16"/><use href="#pine" x="155" y="54"/><use href="#pine" x="614" y="36"/><use href="#pine" x="660" y="63"/><use href="#pine" x="734" y="35"/>
+  <path d="M0 95Q90 85 235 130T560 123Q670 90 760 95V180H0Z"/>
+ </g>
+ <g fill="#032b2b">
+  <use href="#pine" x="22" y="36"/><use href="#pine" transform="translate(76 12) scale(1.33)"/><use href="#pine" x="130" y="61"/><use href="#pine" transform="translate(190 84) scale(.67)"/><use href="#pine" x="596" y="72"/><use href="#pine" transform="translate(678 4) scale(1.45)"/><use href="#pine" x="736" y="54"/>
+  <path d="M0 121Q126 100 274 151T558 143Q673 112 760 121V180H0Z"/>
+ </g>
+ <path fill="#b0dbce" d="M0 144Q90 116 242 158T538 161T760 144V180H0Z"/>
+ <path fill="#ebf6ea" d="M0 155Q104 126 239 165T557 164T760 155V180H0Z"/>
+</svg>

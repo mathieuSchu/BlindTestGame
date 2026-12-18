@@ -170,12 +170,26 @@ func on_enter_end()->void:
 #------------------------ Event-------------------------------------------------
 #-------------------------------------------------------------------------------
 func _on_btm_next_pressed() -> void:
+	if Global.current_state == Global.State.CONFIG:
+		var selected = conf.box.get_children().any(func(item): return item.button_pressed)
+		if not selected:
+			b_next.text = "Choisis un thème"
+			return
 	update_state(0)
 	
 func _on_window_resized()->void:
 	Global.window_size=get_window().size
 	update_size()
 func _on_startgame_pressed() -> void:
+	if Global.list_player.is_empty():
+		b_start.text = "Joueur requis"
+		return
+	if Global.list_player.size() < 2:
+		for theme in Global.list_manche:
+			if qcmOrBt(Global.path_queations + theme) == 2:
+				b_start.text = "Échelle : 2 joueurs minimum"
+				return
+	Global.nb_manche = min(Global.nb_manche, Global.list_manche.size())
 	update_state(0)
 	
 func _recived_conn()->void:
@@ -237,11 +251,14 @@ func start_manche()->void:
 	var m = Global.list_manche[Global.curent_manche]
 	m=Global.path_queations + m
 	var manche_scene
-	if qcmOrBt(m) == 0:
+	var mode = qcmOrBt(m)
+	if mode == 0:
 		manche_scene=load("res://Scene/manche_BT.tscn")
-	elif qcmOrBt(m) == 1:
+	else:
 		manche_scene=load("res://Scene/manche_QCM.tscn")
 	manche = manche_scene.instantiate()
+	if mode == 2:
+		manche.set_script(preload("res://Sripts/indices.gd"))
 	manche.name="manche"
 	self.add_child(manche)
 	manche.load_questions(m)
@@ -256,6 +273,8 @@ func qcmOrBt(path_manche)->int:
 		if typeof(questions) == TYPE_DICTIONARY:
 			if questions.type == "BT":
 				return 0
+			elif questions.type == "INDICES":
+				return 2
 			else :
 				return 1
 		else:

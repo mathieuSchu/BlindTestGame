@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "Quel sommet constitue le point culminant de la Suisse ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Pointe Dufour",
+        "Dom des Mischabel",
+        "Cervin",
+        "Weisshorn"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel fleuve prend sa source au lac de Toma, près du col de l’Oberalp ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Rhin antérieur",
+        "Rhône",
+        "Tessin",
+        "Aar"
+      ]
+    },
+    {
+      "question": {
+        "text": "À quel groupe de mammifères appartient la marmotte alpine ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Rongeurs",
+        "Lagomorphes",
+        "Mustélidés",
+        "Insectivores"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel col routier relie directement le Valais au canton d’Uri ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Furka",
+        "Grimsel",
+        "Nufenen",
+        "Simplon"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel conifère alpin perd naturellement toutes ses aiguilles chaque automne ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Mélèze",
+        "Arolle",
+        "Épicéa",
+        "Sapin blanc"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle station valaisanne est surnommée la « Perle des Alpes » au pied des Mischabel ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Saas-Fee",
+        "Zinal",
+        "Arolla",
+        "Grimentz"
+      ]
+    },
+    {
+      "question": {
+        "text": "Le glacier d’Aletsch s’écoule sur le versant valaisan des Alpes bernoises.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "Le sommet du mont Rose est moins élevé que celui du Cervin.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "Quelle est l’altitude en mètres de la pointe Dufour, point culminant de la Suisse ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 4634,
+      "min": 4630,
+      "max": 4640
+    },
+    {
+      "question": {
+        "text": "En quelle année la première ascension du Cervin a-t-elle réussi ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1865,
+      "min": 1860,
+      "max": 1870
+    },
+    {
+      "question": {
+        "text": "Quel sommet des Alpes bernoises, accessible en téléphérique depuis Mürren, a servi de décor à James Bond ?",
+        "image": "illustrations/les-alpes-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Schilthorn",
+        "Eiger",
+        "Mönch",
+        "Finsteraarhorn"
+      ]
+    },
+    {
+      "question": {
+        "text": "Dans la discipline illustrée, à quelle distance des cibles se trouve le tireur en compétition olympique ?",
+        "image": "illustrations/les-alpes-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "50 m",
+        "25 m",
+        "75 m",
+        "100 m"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel tunnel ferroviaire relie Brigue à Iselle, de part et d’autre de cette frontière ?",
+        "image": "illustrations/les-alpes-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Simplon",
+        "Gothard",
+        "Lötschberg",
+        "Albula"
+      ]
+    },
+    {
+      "question": {
+        "text": "La discipline représentée a fait ses débuts olympiques à Nagano en 1998.",
+        "image": "illustrations/les-alpes-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "En quelle année ont eu lieu les premiers JO d’hiver, à Chamonix, dans le pays au drapeau bleu-blanc-rouge ?",
+        "image": "illustrations/les-alpes-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1924,
+      "min": 1918,
+      "max": 1928
+    }
+  ]
+}

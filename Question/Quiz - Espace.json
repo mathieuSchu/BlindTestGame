@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "Quelle planète met plus de temps à tourner sur elle-même qu’à faire le tour du Soleil ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Vénus",
+        "Mercure",
+        "Mars",
+        "Neptune"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle grande galaxie spirale voisine porte le numéro M31 ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Andromède",
+        "Voie lactée",
+        "Galaxie du Triangle",
+        "Galaxie du Sombrero"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel élément est produit en majorité par la fusion de l’hydrogène au cœur du Soleil ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Hélium",
+        "Carbone",
+        "Oxygène",
+        "Néon"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel astronaute d’Apollo 11 est resté en orbite pendant la marche lunaire ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Michael Collins",
+        "Buzz Aldrin",
+        "Jim Lovell",
+        "John Glenn"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle unité de distance correspond à environ 3,26 années-lumière ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Parsec",
+        "Unité astronomique",
+        "Seconde-lumière",
+        "Kiloparsec"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle planète a été découverte en 1846 grâce aux calculs de Le Verrier ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Neptune",
+        "Uranus",
+        "Saturne",
+        "Jupiter"
+      ]
+    },
+    {
+      "question": {
+        "text": "La face de la Lune invisible depuis la Terre ne reçoit jamais de lumière solaire.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "La masse du Soleil représente plus de 99 % de celle du Système solaire.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "En quelle année Valentina Terechkova est-elle devenue la première femme à voyager dans l’espace ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1963,
+      "min": 1960,
+      "max": 1970
+    },
+    {
+      "question": {
+        "text": "Combien de jours terrestres dure une révolution de Vénus autour du Soleil, à l’entier près ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 225,
+      "min": 220,
+      "max": 230
+    },
+    {
+      "question": {
+        "text": "Quel est le plus grand satellite naturel de la planète aux anneaux illustrée ici ?",
+        "image": "illustrations/espace-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Titan",
+        "Ganymède",
+        "Triton",
+        "Europe"
+      ]
+    },
+    {
+      "question": {
+        "text": "Comment appelle-t-on la période entre deux phases lunaires identiques successives ?",
+        "image": "illustrations/espace-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Mois synodique",
+        "Mois sidéral",
+        "Mois anomalistique",
+        "Mois draconitique"
+      ]
+    },
+    {
+      "question": {
+        "text": "Dans cet alignement Soleil–Terre–Lune, quelle phase est nécessaire pour une éclipse lunaire ?",
+        "image": "illustrations/espace-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Pleine lune",
+        "Nouvelle lune",
+        "Premier quartier",
+        "Dernier quartier"
+      ]
+    },
+    {
+      "question": {
+        "text": "Dans le vide, une fusée accélère en expulsant de la matière dans le sens opposé.",
+        "image": "illustrations/espace-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "Combien de jours séparent en moyenne deux pleines lunes, à l’entier le plus proche ?",
+        "image": "illustrations/espace-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 30,
+      "min": 25,
+      "max": 33
+    }
+  ]
+}

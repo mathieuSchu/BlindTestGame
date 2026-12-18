@@ -1,160 +1,102 @@
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  margin: 0;
-  padding: 0;
-  background-color: #1a1a2e; /* Fond sombre pour le jeu */
-  color: #fff;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 100vh;
+﻿* { box-sizing:border-box }
+body { margin:0; background:#073936; color:#fff8e9; font: 16px system-ui,sans-serif }
+main { position:relative; isolation:isolate; display:grid; place-items:center; min-height:100vh; min-height:100svh; padding:24px 18px max(26px,env(safe-area-inset-bottom)); background:radial-gradient(ellipse at 50% 32%,#146054,transparent 70%),linear-gradient(#083b39,#062e30) }
+.snow { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none }
+.snow b { position:absolute; color:#e3fff7; opacity:.48 }
+.snow b:nth-child(9n+1) {color:#ffda94;opacity:.8}
+.snow::after { content:""; position:absolute; inset:auto 0 0; height:clamp(70px,19vh,195px); background:url(/forest.svg) repeat-x center bottom; background-size:auto 100% }
+section { width:min(100%,370px); min-width:0; text-align:center; padding-bottom:4vh }
+header svg { width:clamp(105px,19vh,166px); display:block; margin:auto }
+h1 { font:bold italic clamp(52px,13vw,72px)/1 Georgia,serif; letter-spacing:-.055em; margin:0; text-shadow:0 4px #063935 }
+header div { display:flex; align-items:center; justify-content:center; gap:12px; font-size:12px; text-transform:uppercase; letter-spacing:.24em; font-weight:750; margin:12px 0 clamp(22px,4vh,44px); color:#ffd390 }
+header div::before,header div::after { content:""; width:30px; height:1px; background:currentColor }
+form { display:grid; gap:14px; padding:24px; background:#fff8e9; border-radius:30px; color:#123b37; box-shadow:0 15px 40px #001d2140 }
+button,input { font:inherit; border:0; border-radius:15px; min-width:0; color:inherit }
+button { cursor:pointer; background:none; font-weight:700; touch-action:manipulation; transition:transform .14s,opacity .14s }
+button:enabled:active { transform:scale(.96) }
+:focus-visible { outline:3px solid #efa934; outline-offset:3px }
+.picker { display:flex; align-items:center; justify-content:center; gap:24px; margin-bottom:6px }
+.picker span { order:1; display:grid; place-items:center; font-size:46px; width:86px; aspect-ratio:1; background:#dcefe7; border:2px solid #b6ddcf; border-radius:50% }
+.picker button { width:46px; height:46px; border-radius:50%; background:#f3ead7; font:32px/1 Arial; padding:0 0 4px }
+.picker button:last-of-type { order:2 }
+input { width:100%; padding:16px; text-align:center; font-size:18px; background:white; border:1px solid #d9d5c7 }
+.join { background:#c83140; color:white; padding:17px 6px; font-size:18px; box-shadow:0 4px #991f2c; margin-bottom:4px }
+.join:disabled { background:#446960; box-shadow:none; cursor:default }
+small { display:block; font-size:14px; font-weight:550 }
+footer { margin-top:14px }
+footer button { display:inline-flex; min-height:48px; align-items:center; gap:12px; font-size:14px; font-weight:550; text-shadow:0 1px 3px #002922 }
+i { width:40px; padding:3px; background:#466b65; border:1px solid #92b4a9; border-radius:22px }
+i::before { content:""; display:block; width:16px; height:16px; background:white; border-radius:50% }
+[aria-checked=true] i { background:#f8cc80; border-color:#ffd996 }
+[aria-checked=true] i::before { margin-left:auto; background:#12433d }
+.identity { overflow-wrap:anywhere; font-weight:650; font-size:20px; color:#ffe2a8 }
+h2 { margin:18px 0 26px; font-size:clamp(23px,6vw,30px); letter-spacing:-.03em }
+.playing { width:min(100%,480px) }
+.answers { display:grid; grid-template-columns:repeat(2,1fr); gap:14px }
+.answers button { background:#c83140; color:white; font-size:clamp(36px,9vw,60px); min-height:clamp(90px,21svh,175px); border-radius:24px; box-shadow:inset 0 -5px #0002 }
+.answers button:nth-child(2) { background:#97ddc5; color:#103d37 }
+.answers button:nth-child(3) { background:#ffd38c; color:#513013 }
+.answers button:nth-child(4) { background:#fff9ed; color:#073936 }
+.answers button:last-child:nth-child(odd) { grid-column:1/-1 }
+.answers button:disabled { cursor:default }
+.answers button:disabled[aria-pressed=false] { opacity:.35 }
+.answers button[aria-pressed=true] { outline:3px solid white; outline-offset:3px }
+.answers button { font-size:clamp(28px,8vw,48px) }
+.scale { margin-top:10px; gap:10px; overflow-wrap:anywhere; line-height:1.25 }
+.scale strong { font-size:20px }
+.limits { display:flex; justify-content:space-between; gap:10px; font-size:14px }
+.scale output { font-size:32px; font-weight:800 }
+.scale input[type=range] { padding:0; height:44px; accent-color:#bd293e }
+@media(max-height:570px) {
+  .playing:has(.scale) .identity { display:none }
+  .scale { padding:12px; margin:0; gap:5px; font-size:14px }
+  .scale input,.scale .join { padding:10px; font-size:16px }
+  .scale output { font-size:23px }
 }
-#title {
-  font-size: 3.5em;
-  color: #ffeb3b; /* Jaune vif */
-  margin-bottom: 20px;
-  text-shadow: 2px 2px 4px #000;
+@media(orientation:landscape) and (max-height:500px) {
+  .scale { grid-template-columns:1fr 1fr; align-items:center; column-gap:14px }
+  .scale strong,.scale div { grid-column:1 }
+  .scale b,.scale output { grid-column:2; grid-row:1 }
+  .scale input { grid-column:2; grid-row:2 }
+  .scale .join { grid-column:2; grid-row:3 }
+  .playing:has(.scale) footer { display:none }
 }
-
-#container {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  max-width: 600px;
-  padding: 20px;
-}
-
-/* --- HEADER D'AFFICHAGE (Avatar/Pseudo) --- */
-
-#header-display {
-  display: flex;
-  align-items: center;
-  padding: 10px 20px;
-  width: 100%;
-  justify-content: flex-start;
-  position: sticky; /* Reste en haut */
-  top: 0;
-  background-color: #2e1a47;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
-  z-index: 10;
-}
-
-#avatar-display {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: #ffeb3b;
-  color: #1a1a2e;
-  font-size: 20px;
-  line-height: 40px;
-  margin-right: 10px;
-  font-weight: bold;
-}
-
-#pseudo-display {
-  font-weight: bold;
-  color: #fff;
-}
-
-#avatar-chooser {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 20px auto;
-    width: 100%;
-    max-width: 300px;
-}
-
-#current-avatar-icon {
-    font-size: 5em; /* Grande taille pour l'icône */
-    width: 100px;
-    height: 100px;
-    line-height: 100px;
-    border-radius: 50%;
-    background-color: #ffeb3b;
-    color: #1a1a2e;
-    margin: 0 15px;
-    flex-shrink: 0;
-    font-weight: bold;
+@media(max-height:660px) {
+  main { padding:12px 16px }
+  section { padding-bottom:0 }
+  header svg { width:90px }
+  h1 { font-size:46px }
+  header div { margin:8px 0 16px }
+  form { padding:16px; gap:10px }
+  .picker span { width:64px; font-size:36px }
+  footer { margin-top:6px }
+  h2 { margin:8px 0 14px }
+  .answers button { min-height: max(60px,19svh) }
 }
 
-.nav-arrow {
-    /* Réinitialiser le style du bouton pour les flèches */
-    background-color: transparent;
-    padding: 0;
-    border: none;
-    font-size: 2em;
-    color: #fff;
-    cursor: pointer;
-    transition: color 0.2s, transform 0.1s;
+/* Garder les choix dans la zone visible, même avec encoche et barre de navigation. */
+main:has(.playing) {
+  grid-template-columns:minmax(0,1fr);
+  padding: max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right))
+           max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
 }
-
-.nav-arrow:hover {
-    color: #ffeb3b;
-    transform: scale(1.1);
+.playing { padding-bottom:0 }
+.playing .identity { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+@media (max-height:500px) {
+  .playing h2 { font-size:21px; line-height:1.2; margin:6px 0 12px }
+  .playing .identity { font-size:16px }
+  .playing .answers { gap:10px }
+  .playing .answers button { min-height:clamp(52px,18svh,88px); font-size:32px; border-radius:16px }
+  .playing footer { margin-top:4px }
 }
-/* --- Styles des éléments de formulaire et boutons --- */
-
-input {
-  padding: 15px;
-  margin: 10px 0 20px;
-  border: none;
-  border-radius: 8px;
-  width: 80%;
-  max-width: 300px;
-  font-size: 1.1em;
-  background-color: #3f3f61;
-  color: #fff;
+@media (orientation:landscape) and (max-height:500px) {
+  .playing { width:min(100%,760px) }
+  .playing .answers { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr) }
+  .playing .answers button:last-child:nth-child(odd) { grid-column:auto }
+  .playing .answers button { min-height:clamp(56px,30svh,140px) }
 }
-
-button {
-  padding: 15px 30px;
-  font-size: 1.2em;
-  border: none;
-  border-radius: 8px;
-  background-color: #ff6b6b; /* Rouge vif pour l'action principale */
-  color: white;
-  cursor: pointer;
-  transition: background-color 0.2s;
-  margin-top: 10px;
-}
-
-button:hover:not(:disabled) {
-  background-color: #e63946;
-}
-
-/* --- ÉTAT JEU (GAME3) : Disposition des réponses --- */
-
-#answers {
-    display: grid;
-    /* Crée 2 colonnes, s'adapte à la taille de l'écran */
-    grid-template-columns: 1fr 1fr; 
-    gap: 15px;
-    padding: 20px 0;
-    width: 100%;
-}
-
-#answers button {
-    padding: 30px 10px;
-    font-size: 1.5em;
-    font-weight: bold;
-    height: 100px;
-    background-color: #4cc9f0; /* Bleu clair pour les réponses */
-}
-
-/* 🔒 Styles de Blocage/Réponse Choisie */
-
-#answers button:disabled {
-    cursor: not-allowed;
-    opacity: 0.7;
-    transform: scale(0.98);
-}
-
-#answers button.chosen {
-    background-color: #5cb85c; /* Vert pour le choix de l'utilisateur */
-    border: 4px solid #fff;
-    opacity: 1;
+@media (max-height:340px) {
+  .playing .identity { display:none }
+  .playing h2 { margin-top:0 }
+  .playing footer button { min-height:44px }
 }

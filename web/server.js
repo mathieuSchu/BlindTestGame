@@ -41,12 +41,15 @@ function createRelay(godotUrl = process.env.GODOT_URL || "ws://127.0.0.1:8081") 
   }
 
   function update(p, data, answered = false) {
-    const active = !answered && (data.type === "question" ||
+    const active = !answered && data.exclude !== p.id && (data.type === "question" ||
       (data.type === "selection" && data.id === p.id));
-    p.info.personal_state = active
-      ? { type: data.type, value: data.numChoices, questionId: data.questionId }
+    // Never forward the full map of private assignments to a browser.
+    const { type, numChoices, questionId, mode, detail } = data;
+    const state = active
+      ? { type, numChoices, value: numChoices, questionId, mode, min: data.min ?? 0, detail: data.private?.[p.id] ?? detail }
       : { type: "wait", value: 0 };
-    send(p.ws, active ? data : { type: "wait" });
+    p.info.personal_state = state;
+    send(p.ws, state);
   }
 
   function connect() {
@@ -146,8 +149,12 @@ function createRelay(godotUrl = process.env.GODOT_URL || "ws://127.0.0.1:8081") 
       }
       if (data.type !== "answer" || player?.ws !== ws) return;
       const state = player.info.personal_state;
-      if (state.type === "wait" || data.questionId !== state.questionId ||
-          !Number.isInteger(data.answer) || data.answer < 0 || data.answer >= state.value) return;
+      if (state.type === "wait" || data.questionId !== state.questionId) return;
+      if (state.mode === "write") {
+        if (typeof data.answer !== "string") return;
+        data.answer = data.answer.trim().replace(/\s+/gu, " ");
+        if (!data.answer || data.answer.length > 80) return;
+      } else if (!Number.isInteger(data.answer) || data.answer < state.min || data.answer >= state.min + state.value) return;
       state.type = "wait";
       send(godot, { type: "playerAnswer", id: player.id, answer: data.answer, questionId: state.questionId });
     });

@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "Quel événement du 20 juin 1789 engage les députés à donner une Constitution à la France ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Serment du Jeu de paume",
+        "Prise de la Bastille",
+        "Nuit du 4 août",
+        "Fuite à Varennes"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel pharaon a fait bâtir la plus grande pyramide de Gizeh ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Khéops",
+        "Khéphren",
+        "Mykérinos",
+        "Ramsès II"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle guerre civile suisse a précédé la Constitution fédérale de 1848 ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Guerre du Sonderbund",
+        "Guerre de Souabe",
+        "Guerre de Bourgogne",
+        "Guerre de Kappel"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel navire a recueilli les survivants du Titanic ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Carpathia",
+        "Californian",
+        "Olympic",
+        "Lusitania"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel ministre de Louis XIV a donné son nom à une politique économique mercantiliste ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Colbert",
+        "Mazarin",
+        "Richelieu",
+        "Necker"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle autre cité romaine a été ensevelie avec Pompéi en 79 ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Herculanum",
+        "Ostie",
+        "Capoue",
+        "Ravenne"
+      ]
+    },
+    {
+      "question": {
+        "text": "Cléopâtre VII a vécu plus près du premier pas sur la Lune que de la construction de la pyramide de Khéops.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "La Suisse était déjà membre de l’ONU lors de la chute du mur de Berlin.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "En quelle année la Première République française a-t-elle été proclamée ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1792,
+      "min": 1785,
+      "max": 1795
+    },
+    {
+      "question": {
+        "text": "En quelle année Napoléon a-t-il perdu la bataille des Nations à Leipzig ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1813,
+      "min": 1810,
+      "max": 1820
+    },
+    {
+      "question": {
+        "text": "Quel roi de France a été guillotiné en janvier 1793 ?",
+        "image": "illustrations/histoire-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Louis XVI",
+        "Louis XV",
+        "Louis XVII",
+        "Louis XVIII"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel était le nom de naissance du conquérant mongol évoqué par ces indices ?",
+        "image": "illustrations/histoire-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Temüjin",
+        "Kubilai",
+        "Ögedeï",
+        "Tamerlan"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel port anglais fut le point de départ du voyage inaugural de ce paquebot ?",
+        "image": "illustrations/histoire-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Southampton",
+        "Liverpool",
+        "Douvres",
+        "Plymouth"
+      ]
+    },
+    {
+      "question": {
+        "text": "La restauration de Meiji a commencé au Japon au XVIIIe siècle.",
+        "image": "illustrations/histoire-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "En quelle année le pays au drapeau rouge et or de cette image a-t-il rejoint la Communauté économique européenne ?",
+        "image": "illustrations/histoire-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1986,
+      "min": 1980,
+      "max": 1990
+    }
+  ]
+}

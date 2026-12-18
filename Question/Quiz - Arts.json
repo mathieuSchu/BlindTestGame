@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "De quelle œuvre monumentale de Rodin Le Penseur faisait-il initialement partie ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "La Porte de l’Enfer",
+        "Les Bourgeois de Calais",
+        "Le Baiser",
+        "Le Monument à Balzac"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel musée madrilène conserve Guernica de Picasso ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Reina Sofía",
+        "Prado",
+        "Thyssen-Bornemisza",
+        "Sorolla"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel peintre a signé La Trahison des images, avec sa célèbre pipe ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "René Magritte",
+        "Salvador Dalí",
+        "Max Ernst",
+        "Giorgio de Chirico"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel sculpteur suisse est connu pour ses longues silhouettes filiformes ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Alberto Giacometti",
+        "Jean Tinguely",
+        "Max Bill",
+        "Auguste Rodin"
+      ]
+    },
+    {
+      "question": {
+        "text": "Dans quelle commune Monet a-t-il aménagé le jardin de ses Nymphéas ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Giverny",
+        "Auvers-sur-Oise",
+        "Argenteuil",
+        "Barbizon"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel mouvement artistique est né au Cabaret Voltaire à Zurich en 1916 ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Dada",
+        "Fauvisme",
+        "Futurisme",
+        "Cubisme"
+      ]
+    },
+    {
+      "question": {
+        "text": "La Joconde est peinte sur une toile de lin.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "Le peintre Paul Klee est né dans le canton de Berne.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "En quelle année Van Gogh a-t-il peint La Nuit étoilée à Saint-Rémy ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1889,
+      "min": 1885,
+      "max": 1894
+    },
+    {
+      "question": {
+        "text": "En quelle année s’est tenue la première exposition des impressionnistes à Paris ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1874,
+      "min": 1867,
+      "max": 1877
+    },
+    {
+      "question": {
+        "text": "Quelle technique picturale utilise traditionnellement du jaune d’œuf comme liant ?",
+        "image": "illustrations/arts-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Tempera à l’œuf",
+        "Fresque",
+        "Encaustique",
+        "Aquarelle"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelles muses grecques sont associées aux deux genres représentés par ces masques ?",
+        "image": "illustrations/arts-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Thalie et Melpomène",
+        "Clio et Uranie",
+        "Érato et Calliope",
+        "Euterpe et Terpsichore"
+      ]
+    },
+    {
+      "question": {
+        "text": "Qui a composé le ballet Le Sacre du printemps, créé à Paris en 1913 ?",
+        "image": "illustrations/arts-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Igor Stravinsky",
+        "Maurice Ravel",
+        "Sergueï Prokofiev",
+        "Claude Debussy"
+      ]
+    },
+    {
+      "question": {
+        "text": "La corde la plus grave d’un violon accordé normalement est un sol.",
+        "image": "illustrations/arts-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "Quelle fréquence en hertz la norme ISO 16 fixe-t-elle pour le la de référence servant à accorder ces instruments ?",
+        "image": "illustrations/arts-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 440,
+      "min": 435,
+      "max": 445
+    }
+  ]
+}

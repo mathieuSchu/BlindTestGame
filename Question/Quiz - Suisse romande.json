@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "Quelle rivière traverse Fribourg avant de rejoindre l’Aar près de Golaten ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Sarine",
+        "Broye",
+        "Thielle",
+        "Orbe"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle commune valaisanne est née en 2021 de la fusion de Bagnes et Vollèges ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Val de Bagnes",
+        "Nendaz",
+        "Anniviers",
+        "Hérémence"
+      ]
+    },
+    {
+      "question": {
+        "text": "Sous quel nom le Paléo Festival de Nyon a-t-il débuté en 1976 ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "First Folk Festival",
+        "Nyon Jazz Festival",
+        "Léman Rock Festival",
+        "Festival de la Côte"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel cours d’eau rejoint le Rhône à la Jonction, à Genève ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Arve",
+        "Aire",
+        "Versoix",
+        "Allondon"
+      ]
+    },
+    {
+      "question": {
+        "text": "Sur quelle commune vaudoise se trouve le château de Chillon ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Veytaux",
+        "Montreux",
+        "Villeneuve",
+        "Vevey"
+      ]
+    },
+    {
+      "question": {
+        "text": "À quelle maison princière appartenaient les troupes repoussées lors de l’Escalade de 1602 ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Savoie",
+        "Habsbourg",
+        "Bourbon",
+        "Bourgogne"
+      ]
+    },
+    {
+      "question": {
+        "text": "Le canton de Neuchâtel était encore une principauté liée au roi de Prusse lors de son entrée dans la Confédération en 1815.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "Le district de la Broye-Vully fait partie du canton de Fribourg.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "En quelle année le premier plébiscite jurassien a-t-il donné une majorité favorable à la création du canton ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1974,
+      "min": 1973,
+      "max": 1983
+    },
+    {
+      "question": {
+        "text": "En quelle année le métro m2 de Lausanne a-t-il ouvert au public ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 2008,
+      "min": 2002,
+      "max": 2012
+    },
+    {
+      "question": {
+        "text": "Quel autre État souverain possède un drapeau national carré comme celui-ci ?",
+        "image": "illustrations/suisse-romande-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Vatican",
+        "Monaco",
+        "Malte",
+        "Saint-Marin"
+      ]
+    },
+    {
+      "question": {
+        "text": "Dans la traditionnelle fondue fribourgeoise au vacherin seul, quel liquide remplace habituellement le vin blanc ?",
+        "image": "illustrations/suisse-romande-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Eau",
+        "Lait",
+        "Cidre",
+        "Bouillon"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel fondateur du festival de jazz illustré était surnommé « Funky Claude » ?",
+        "image": "illustrations/suisse-romande-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Claude Nobs",
+        "Claude Nicollier",
+        "Claude Goretta",
+        "Claude Dubois"
+      ]
+    },
+    {
+      "question": {
+        "text": "Les deux pays représentés se partagent aussi le lac des Brenets, sur le Doubs.",
+        "image": "illustrations/suisse-romande-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "En quelle année le pays au drapeau noir, rouge et or a-t-il gagné sa première Coupe du monde de football en Suisse ?",
+        "image": "illustrations/suisse-romande-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1954,
+      "min": 1950,
+      "max": 1960
+    }
+  ]
+}

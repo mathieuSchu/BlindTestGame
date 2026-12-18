@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "Sur quel premier album de Stromae figure Alors on danse ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Cheese",
+        "Racine carrée",
+        "Multitude",
+        "Cure"
+      ]
+    },
+    {
+      "question": {
+        "text": "Avec quelle chanson ABBA a-t-il remporté l’Eurovision ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Waterloo",
+        "Mamma Mia",
+        "Dancing Queen",
+        "Fernando"
+      ]
+    },
+    {
+      "question": {
+        "text": "Qui a composé la musique de Désenchantée pour Mylène Farmer ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Laurent Boutonnat",
+        "Jean-Jacques Goldman",
+        "Pascal Obispo",
+        "Michel Berger"
+      ]
+    },
+    {
+      "question": {
+        "text": "Dans quel groupe Brian May et Roger Taylor jouaient-ils ensemble avant de former Queen ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Smile",
+        "Genesis",
+        "The Yardbirds",
+        "The Zombies"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel écrivain a signé les paroles de Déjeuner en paix de Stephan Eicher ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Philippe Djian",
+        "Jean-Loup Dabadie",
+        "Boris Vian",
+        "Jacques Lanzmann"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel surnom était associé à Louis Armstrong ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Satchmo",
+        "Bird",
+        "Dizzy",
+        "Duke"
+      ]
+    },
+    {
+      "question": {
+        "text": "Céline Dion a gagné l’Eurovision pour la Suisse avec un seul point d’avance.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "Le premier enregistrement commercial de Comme d’habitude a été réalisé par Frank Sinatra.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "En quelle année Jacques Brel a-t-il publié son dernier album, Les Marquises ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1977,
+      "min": 1970,
+      "max": 1980
+    },
+    {
+      "question": {
+        "text": "En quelle année Michael Jackson a-t-il sorti l’album Thriller ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1982,
+      "min": 1980,
+      "max": 1990
+    },
+    {
+      "question": {
+        "text": "Qui a écrit les paroles de La Vie en rose, évoquée par ces fleurs ?",
+        "image": "illustrations/chansons-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Édith Piaf",
+        "Charles Aznavour",
+        "Jacques Prévert",
+        "Marguerite Monnot"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel rappeur intervient sur le tube de Rihanna suggéré par cette image ?",
+        "image": "illustrations/chansons-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Jay-Z",
+        "Eminem",
+        "Drake",
+        "Kanye West"
+      ]
+    },
+    {
+      "question": {
+        "text": "Pour quel film la chanson de Survivor évoquée par ce rébus a-t-elle été écrite ?",
+        "image": "illustrations/chansons-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Rocky III",
+        "Rocky II",
+        "Rocky IV",
+        "Rambo"
+      ]
+    },
+    {
+      "question": {
+        "text": "Le titre de Harry Styles illustré ici figure sur l’album Fine Line.",
+        "image": "illustrations/chansons-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "En quelle année Lugano a-t-elle accueilli le tout premier concours Eurovision de la chanson ?",
+        "image": "illustrations/chansons-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1956,
+      "min": 1950,
+      "max": 1960
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "À quelle famille botanique appartient le radis, comme le chou et la moutarde ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Brassicacées",
+        "Solanacées",
+        "Apiacées",
+        "Fabacées"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle aromatique appartient à la même famille que la menthe ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Basilic",
+        "Persil",
+        "Coriandre",
+        "Aneth"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle plante enrichit le sol en azote grâce à une symbiose avec des bactéries racinaires ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Trèfle",
+        "Blé",
+        "Maïs",
+        "Tournesol"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle partie du gingembre consomme-t-on comme épice ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Rhizome",
+        "Racine pivotante",
+        "Bulbe",
+        "Fruit"
+      ]
+    },
+    {
+      "question": {
+        "text": "Comment appelle-t-on le passage d’une fleur à un jeune fruit après fécondation ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Nouaison",
+        "Véraison",
+        "Débourrement",
+        "Dormance"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle technique fait produire des racines à une tige encore reliée à la plante mère ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Marcottage",
+        "Bouturage",
+        "Greffage",
+        "Semis"
+      ]
+    },
+    {
+      "question": {
+        "text": "La partie charnue de la fraise provient principalement du réceptacle de la fleur.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "La pomme de terre et la patate douce appartiennent à la même famille botanique.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "Combien de pattes possède une larve de coccinelle, avant sa transformation en adulte ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 6,
+      "min": 1,
+      "max": 10
+    },
+    {
+      "question": {
+        "text": "Combien de pétales possède normalement une fleur de pommier non double ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 5,
+      "min": 1,
+      "max": 8
+    },
+    {
+      "question": {
+        "text": "Dans quel pays la spéculation sur les bulbes de cette fleur a-t-elle culminé en 1637 ?",
+        "image": "illustrations/jardin-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Pays-Bas",
+        "France",
+        "Angleterre",
+        "Espagne"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel terme désigne la pollinisation assurée par les insectes ?",
+        "image": "illustrations/jardin-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Entomophilie",
+        "Anémophilie",
+        "Hydrophilie",
+        "Ornithophilie"
+      ]
+    },
+    {
+      "question": {
+        "text": "Comment s’appelle la structure râpeuse qui permet à cet animal de se nourrir ?",
+        "image": "illustrations/jardin-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Radula",
+        "Mandibule",
+        "Trompe",
+        "Gésier"
+      ]
+    },
+    {
+      "question": {
+        "text": "Chez la plupart des cactus, les épines sont des feuilles modifiées.",
+        "image": "illustrations/jardin-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "Sur combien d’années s’étale le cycle naturel d’une carotte, du semis à la production de graines ?",
+        "image": "illustrations/jardin-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 2,
+      "min": 1,
+      "max": 7
+    }
+  ]
+}

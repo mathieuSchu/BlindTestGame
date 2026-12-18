@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "Quel format matriciel utilise une compression sans perte et gère un canal alpha ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "PNG",
+        "JPEG classique",
+        "MPEG-2 vidéo",
+        "MP3"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel type de mémoire vive doit être rafraîchi périodiquement pour conserver ses données ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "DRAM",
+        "SRAM",
+        "Mémoire flash",
+        "EEPROM"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel dispositif réseau a pour rôle principal d’acheminer des paquets entre réseaux IP ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Routeur",
+        "Concentrateur",
+        "Répéteur",
+        "Pont Ethernet"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel protocole sert à l’envoi de courriels entre serveurs ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "SMTP",
+        "IMAP",
+        "POP3",
+        "FTP"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel système traduit notamment les noms de domaine en adresses IP ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "DNS",
+        "DHCP",
+        "NTP",
+        "SSH"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle technologie définit principalement la présentation d’une page HTML ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "CSS",
+        "SQL",
+        "XML",
+        "JSON"
+      ]
+    },
+    {
+      "question": {
+        "text": "Un kibioctet contient exactement 1 024 octets.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "Deux appareils sur un même réseau local doivent toujours avoir la même adresse IP privée.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "En quelle année Tim Berners-Lee a-t-il proposé le World Wide Web au CERN ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1989,
+      "min": 1985,
+      "max": 1995
+    },
+    {
+      "question": {
+        "text": "Sur combien de bits une adresse IPv6 est-elle codée ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 128,
+      "min": 123,
+      "max": 133
+    },
+    {
+      "question": {
+        "text": "Quelle capacité nominale était courante sur la version haute densité de cette disquette de 3,5 pouces ?",
+        "image": "illustrations/informatique-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "1,44 Mo",
+        "720 Ko",
+        "2,88 Mo",
+        "360 Ko"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel consommable utilise la version laser de cet appareil ?",
+        "image": "illustrations/informatique-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Toner",
+        "Ruban encreur",
+        "Encre liquide",
+        "Papier thermique uniquement"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel protocole cryptographique moderne protège les échanges HTTPS ?",
+        "image": "illustrations/informatique-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "TLS",
+        "SMTP",
+        "DNS",
+        "DHCP"
+      ]
+    },
+    {
+      "question": {
+        "text": "Douglas Engelbart a présenté publiquement un prototype de ce périphérique dès 1968.",
+        "image": "illustrations/informatique-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "En quelle année Apple a-t-elle présenté son premier téléphone à écran tactile ?",
+        "image": "illustrations/informatique-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 2007,
+      "min": 2000,
+      "max": 2010
+    }
+  ]
+}

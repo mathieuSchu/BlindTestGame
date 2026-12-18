@@ -1,0 +1,55 @@
+{
+  "type": "INDICES",
+  "questions": [
+    {
+      "subject": "Un superpouvoir pour la vie de tous les jours",
+      "low": "Inutile",
+      "high": "Indispensable"
+    },
+    {
+      "subject": "Un animal comme colocataire",
+      "low": "Très facile à vivre",
+      "high": "Cauchemar absolu"
+    },
+    {
+      "subject": "Un objet pour survivre sur une île déserte",
+      "low": "Poids mort",
+      "high": "Sauve la vie"
+    },
+    {
+      "subject": "Un endroit pour faire une sieste",
+      "low": "Très confortable",
+      "high": "Impossible de dormir"
+    },
+    {
+      "subject": "Un bruit entendu la nuit dans la cuisine",
+      "low": "Rassurant",
+      "high": "Terrifiant"
+    },
+    {
+      "subject": "Une garniture de pizza inventée",
+      "low": "Appétissante",
+      "high": "Immangeable"
+    },
+    {
+      "subject": "Un moyen de transport pour aller au travail",
+      "low": "Passe inaperçu",
+      "high": "Tout le monde filme"
+    },
+    {
+      "subject": "Une chose que pourrait dire un perroquet",
+      "low": "Adorable",
+      "high": "Très embarrassante"
+    },
+    {
+      "subject": "Un objet à utiliser à la place d’un parapluie",
+      "low": "Parfaitement efficace",
+      "high": "Douche garantie"
+    },
+    {
+      "subject": "Un nouveau règlement pour ton immeuble",
+      "low": "Très raisonnable",
+      "high": "Totalement absurde"
+    }
+  ]
+}

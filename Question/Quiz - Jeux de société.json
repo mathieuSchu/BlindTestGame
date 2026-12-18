@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "Au Monopoly classique, combien de maisons faut-il sur chaque terrain d’une couleur avant le premier hôtel ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Quatre",
+        "Trois",
+        "Cinq",
+        "Deux"
+      ]
+    },
+    {
+      "question": {
+        "text": "Dans Catan classique, quelle ressource les montagnes produisent-elles ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Minerai",
+        "Argile",
+        "Bois",
+        "Laine"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel coup d’échecs permet de déplacer deux pièces du même camp en un seul tour ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Roque",
+        "Prise en passant",
+        "Promotion",
+        "Fourchette"
+      ]
+    },
+    {
+      "question": {
+        "text": "Dans Les Aventuriers du Rail, que risque-t-on en gardant un objectif non réalisé à la fin ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Perdre sa valeur en points",
+        "Perdre un seul point",
+        "Doubler sa valeur",
+        "Aucune pénalité"
+      ]
+    },
+    {
+      "question": {
+        "text": "Dans le Uno classique, quelle condition permet de jouer légalement un joker +4 ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Ne pas avoir la couleur demandée",
+        "Ne plus avoir de chiffre",
+        "Avoir moins de quatre cartes",
+        "Avoir déjà joué un joker"
+      ]
+    },
+    {
+      "question": {
+        "text": "Au jass suisse à l’atout, quelle carte vient juste après le valet d’atout en force ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Neuf d’atout",
+        "As d’atout",
+        "Roi d’atout",
+        "Dix d’atout"
+      ]
+    },
+    {
+      "question": {
+        "text": "Aux échecs, on peut roquer pour sortir d’un échec.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "Au Scrabble francophone, poser ses sept lettres en un tour rapporte une prime de 50 points.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "Combien de jetons contient le Scrabble francophone classique, jokers compris ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 102,
+      "min": 96,
+      "max": 106
+    },
+    {
+      "question": {
+        "text": "Au backgammon classique, combien de pions chaque joueur possède-t-il en début de partie ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 15,
+      "min": 10,
+      "max": 20
+    },
+    {
+      "question": {
+        "text": "Quel coup spécial permet à cette pièce de capturer un pion qui vient d’avancer de deux cases à côté d’elle ?",
+        "image": "illustrations/jeux-de-societe-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Prise en passant",
+        "Clouage",
+        "Enfilade",
+        "Gambit"
+      ]
+    },
+    {
+      "question": {
+        "text": "Au Yahtzee classique, combien de points rapporte la première combinaison de cinq dés identiques dans sa case ?",
+        "image": "illustrations/jeux-de-societe-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "50",
+        "40",
+        "30",
+        "25"
+      ]
+    },
+    {
+      "question": {
+        "text": "Sous quel titre le Cluedo, évoqué ici, est-il commercialisé aux États-Unis ?",
+        "image": "illustrations/jeux-de-societe-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Clue",
+        "Mystery House",
+        "Scotland Yard",
+        "Detective"
+      ]
+    },
+    {
+      "question": {
+        "text": "Au Scrabble, un joker conserve la valeur en points de la lettre qu’il remplace.",
+        "image": "illustrations/jeux-de-societe-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "Combien de cartes contient un jeu de jass suisse traditionnel avec les enseignes illustrées ?",
+        "image": "illustrations/jeux-de-societe-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 36,
+      "min": 30,
+      "max": 40
+    }
+  ]
+}

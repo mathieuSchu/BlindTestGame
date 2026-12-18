@@ -1,0 +1,55 @@
+{
+  "type": "INDICES",
+  "questions": [
+    {
+      "subject": "Un lieu de Suisse romande",
+      "low": "Très tranquille",
+      "high": "Très animé"
+    },
+    {
+      "subject": "Une spécialité suisse à cuisiner",
+      "low": "Un jeu d’enfant",
+      "high": "Un défi de chef"
+    },
+    {
+      "subject": "Une sortie en Suisse pour deux",
+      "low": "Gratuite",
+      "high": "Hors de prix"
+    },
+    {
+      "subject": "Un mot ou une expression romande",
+      "low": "Compris partout",
+      "high": "Mystère pour un Parisien"
+    },
+    {
+      "subject": "Une balade en Suisse",
+      "low": "En poussette",
+      "high": "En crampons"
+    },
+    {
+      "subject": "Une chose à tremper dans la fondue",
+      "low": "Très classique",
+      "high": "Sacrilège absolu"
+    },
+    {
+      "subject": "Un souvenir à rapporter de Suisse",
+      "low": "Facile à glisser en poche",
+      "high": "Encombrant"
+    },
+    {
+      "subject": "Une activité au bord du Léman",
+      "low": "Bien au sec",
+      "high": "Trempé de la tête aux pieds"
+    },
+    {
+      "subject": "Un aliment suisse à emporter en train",
+      "low": "Sans odeur",
+      "high": "Tout le wagon le sent"
+    },
+    {
+      "subject": "Une raison de rater son train aux CFF",
+      "low": "Très crédible",
+      "high": "Personne n’y croit"
+    }
+  ]
+}

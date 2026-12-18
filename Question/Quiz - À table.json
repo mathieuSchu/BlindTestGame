@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "Quel fromage italien entre traditionnellement dans la recette romaine des pâtes cacio e pepe ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Pecorino romano",
+        "Gorgonzola",
+        "Mascarpone",
+        "Ricotta"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle variété de riz est particulièrement adaptée au risotto grâce à sa tenue à la cuisson ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Carnaroli",
+        "Basmati",
+        "Jasmin",
+        "Riz sauvage"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle partie du crocus récolte-t-on pour produire le safran ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Stigmates",
+        "Étamines",
+        "Pétales",
+        "Bulbe"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel agrume parfume traditionnellement le thé Earl Grey ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Bergamote",
+        "Combava",
+        "Yuzu",
+        "Cédrat"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle graine broyée sert à fabriquer le tahini utilisé dans le houmous ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Sésame",
+        "Tournesol",
+        "Pavot",
+        "Lin"
+      ]
+    },
+    {
+      "question": {
+        "text": "Comment appelle-t-on le mélange de beurre et de farine cuit qui sert de base à une béchamel ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Roux",
+        "Beurre clarifié",
+        "Appareil",
+        "Liaison aux œufs"
+      ]
+    },
+    {
+      "question": {
+        "text": "Dans une mayonnaise classique, la lécithine du jaune d’œuf aide à stabiliser l’émulsion.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "Le boulgour traditionnel est obtenu à partir de grains d’orge.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "En quelle année les frères Michelin ont-ils publié le premier Guide Michelin en France ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1900,
+      "min": 1895,
+      "max": 1905
+    },
+    {
+      "question": {
+        "text": "Combien de saveurs de base reconnaît-on traditionnellement en incluant l’umami ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 5,
+      "min": 1,
+      "max": 10
+    },
+    {
+      "question": {
+        "text": "Comment appelle-t-on cette forme de sushi où une tranche de poisson repose sur une boulette de riz vinaigré ?",
+        "image": "illustrations/a-table-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Nigiri",
+        "Maki",
+        "Temaki",
+        "Sashimi"
+      ]
+    },
+    {
+      "question": {
+        "text": "Dans le guacamole, quel phénomène le jus de citron aide-t-il à ralentir ?",
+        "image": "illustrations/a-table-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Brunissement enzymatique",
+        "Fermentation alcoolique",
+        "Caramélisation",
+        "Gélification"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle pâte utilise-t-on pour fabriquer un croissant au beurre français traditionnel ?",
+        "image": "illustrations/a-table-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Pâte levée feuilletée",
+        "Pâte feuilletée sans levure",
+        "Pâte brisée",
+        "Pâte à choux"
+      ]
+    },
+    {
+      "question": {
+        "text": "La bromélaïne de l’ananas frais peut empêcher un dessert à la gélatine de prendre.",
+        "image": "illustrations/a-table-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "En quelle année l’art du pizzaïolo napolitain a-t-il été inscrit au patrimoine culturel immatériel de l’UNESCO ?",
+        "image": "illustrations/a-table-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 2017,
+      "min": 2010,
+      "max": 2020
+    }
+  ]
+}

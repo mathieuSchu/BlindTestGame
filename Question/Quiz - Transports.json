@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "Quel canton suisse est relié au Tessin par le tunnel routier du Gothard ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Uri",
+        "Grisons",
+        "Valais",
+        "Schwytz"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle force explique l’ascension d’une montgolfière lorsque sa masse volumique moyenne devient assez faible ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Poussée d’Archimède",
+        "Effet Coriolis",
+        "Effet Venturi",
+        "Force centrifuge"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel lac artificiel est une étape majeure du canal de Panama ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Gatún",
+        "Titicaca",
+        "Nicaragua",
+        "Maracaibo"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle ligne lausannoise a succédé à la « Ficelle » entre Ouchy et le centre-ville ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "m2",
+        "m1",
+        "LEB",
+        "RER Vaud"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle entreprise exploite la ligne ferroviaire de la Bernina entre Saint-Moritz et Tirano ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Chemins de fer rhétiques",
+        "BLS",
+        "MOB",
+        "Matterhorn Gotthard Bahn"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle grandeur physique un altimètre barométrique mesure-t-il directement ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Pression de l’air",
+        "Vitesse du vent",
+        "Distance au sol",
+        "Humidité relative"
+      ]
+    },
+    {
+      "question": {
+        "text": "Le tunnel de base du Gothard est plus long que le tunnel sous la Manche.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "Les trains circulent normalement à droite sur les lignes suisses classiques à double voie.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "En quelle année le premier TGV a-t-il relié Paris à Lyon en service commercial ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1981,
+      "min": 1977,
+      "max": 1987
+    },
+    {
+      "question": {
+        "text": "En quelle année a été inauguré le tunnel de base du Saint-Gothard ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 2016,
+      "min": 2010,
+      "max": 2020
+    },
+    {
+      "question": {
+        "text": "En Suisse, que signifie un feu orange clignotant à un carrefour ?",
+        "image": "illustrations/transports-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Prudence, priorités habituelles",
+        "Arrêt obligatoire systématique",
+        "Priorité absolue",
+        "Passage interdit"
+      ]
+    },
+    {
+      "question": {
+        "text": "Sur un hélicoptère à rotor principal unique classique, à quoi sert surtout le rotor de queue ?",
+        "image": "illustrations/transports-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Compenser le couple",
+        "Produire toute la portance",
+        "Refroidir le moteur",
+        "Assurer le freinage au sol"
+      ]
+    },
+    {
+      "question": {
+        "text": "Comment appelle-t-on une allure où le voilier reçoit le vent perpendiculairement à son axe ?",
+        "image": "illustrations/transports-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Travers",
+        "Près serré",
+        "Vent arrière",
+        "Grand largue"
+      ]
+    },
+    {
+      "question": {
+        "text": "En Suisse, un vélo électrique rapide avec assistance jusqu’à 45 km/h doit porter une plaque jaune.",
+        "image": "illustrations/transports-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "En quelle année Carl Benz a-t-il déposé le brevet de l’ancêtre à essence de la voiture illustrée ?",
+        "image": "illustrations/transports-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1886,
+      "min": 1880,
+      "max": 1890
+    }
+  ]
+}

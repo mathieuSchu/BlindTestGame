@@ -9,7 +9,7 @@ func show_list_manche(list_manche:Array)->void:
 		var check_bnt = CheckBox.new()
 		check_bnt.name = "cb"+str(i)
 		var l_name = Label.new()
-		l_name.text = name
+		l_name.text = name.get_basename()
 		l_name.name = "l"
 		check_bnt.add_child(l_name)
 		l_name.position=Vector2(25,0)

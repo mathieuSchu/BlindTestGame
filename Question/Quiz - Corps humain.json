@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "Quel organe stocke la bile entre les repas ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Vésicule biliaire",
+        "Pancréas",
+        "Rate",
+        "Duodénum"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle partie de l’œil modifie sa courbure pour assurer la mise au point ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Cristallin",
+        "Iris",
+        "Rétine",
+        "Pupille"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel os de l’avant-bras se situe du côté du pouce en position anatomique ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Radius",
+        "Ulna",
+        "Humérus",
+        "Scaphoïde"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelles cellules de la peau fabriquent la mélanine ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Mélanocytes",
+        "Kératinocytes",
+        "Fibroblastes",
+        "Lymphocytes"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel élément métallique de l’hémoglobine permet la fixation de l’oxygène ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Fer",
+        "Cuivre",
+        "Zinc",
+        "Magnésium"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle valve sépare l’oreillette gauche du ventricule gauche ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Mitrale",
+        "Tricuspide",
+        "Aortique",
+        "Pulmonaire"
+      ]
+    },
+    {
+      "question": {
+        "text": "Les artères pulmonaires transportent normalement un sang pauvre en oxygène chez l’adulte.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "L’insuline est sécrétée par les cellules alpha du pancréas.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "Combien d’os compte le squelette adulte selon le décompte anatomique classique ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 206,
+      "min": 200,
+      "max": 210
+    },
+    {
+      "question": {
+        "text": "Combien de paires de nerfs crâniens distingue-t-on en anatomie humaine classique ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 12,
+      "min": 8,
+      "max": 16
+    },
+    {
+      "question": {
+        "text": "Quelle structure de l’oreille interne transforme les vibrations sonores en signaux nerveux ?",
+        "image": "illustrations/corps-humain-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Cochlée",
+        "Trompe d’Eustache",
+        "Tympan",
+        "Pavillon"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel lobe cérébral traite en premier lieu les informations visuelles ?",
+        "image": "illustrations/corps-humain-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Occipital",
+        "Frontal",
+        "Temporal",
+        "Pariétal"
+      ]
+    },
+    {
+      "question": {
+        "text": "À quel endroit de ces organes ont lieu les échanges gazeux avec le sang ?",
+        "image": "illustrations/corps-humain-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Alvéoles",
+        "Bronches principales",
+        "Plèvre",
+        "Trachée"
+      ]
+    },
+    {
+      "question": {
+        "text": "La dentine est plus dure que l’émail qui la recouvre.",
+        "image": "illustrations/corps-humain-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "Combien d’os compte une seule main humaine, carpe compris, sans les os sésamoïdes accessoires ?",
+        "image": "illustrations/corps-humain-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 27,
+      "min": 22,
+      "max": 32
+    }
+  ]
+}

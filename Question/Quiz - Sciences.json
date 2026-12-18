@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "Quel élément chimique porte le symbole W ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Tungstène",
+        "Vanadium",
+        "Tantale",
+        "Titane"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel est le troisième gaz le plus abondant de l’air sec terrestre, après l’azote et l’oxygène ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Argon",
+        "Dioxyde de carbone",
+        "Néon",
+        "Hélium"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle planète a la température moyenne de surface la plus élevée du Système solaire ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Vénus",
+        "Mercure",
+        "Mars",
+        "Terre"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel organite produit la majeure partie de l’ATP lors de la respiration aérobie d’une cellule animale ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Mitochondrie",
+        "Ribosome",
+        "Lysosome",
+        "Appareil de Golgi"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle unité du Système international mesure la capacité électrique ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Farad",
+        "Henry",
+        "Weber",
+        "Tesla"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel métal a un point de fusion proche de 30 °C ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Gallium",
+        "Aluminium",
+        "Étain",
+        "Mercure"
+      ]
+    },
+    {
+      "question": {
+        "text": "Le son se propage plus vite dans l’eau liquide que dans l’air à température ambiante.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "Deux isotopes d’un même élément possèdent un nombre différent de protons.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "Quel est le numéro atomique de l’or ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 79,
+      "min": 74,
+      "max": 84
+    },
+    {
+      "question": {
+        "text": "Quel est le numéro atomique du silicium, à la base de nombreuses puces électroniques ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 14,
+      "min": 10,
+      "max": 20
+    },
+    {
+      "question": {
+        "text": "Quel métal, comme le fer, est ferromagnétique à température ambiante ?",
+        "image": "illustrations/sciences-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Nickel",
+        "Cuivre",
+        "Zinc",
+        "Argent"
+      ]
+    },
+    {
+      "question": {
+        "text": "Qui a introduit le terme « cellule » après avoir observé du liège avec cet instrument ?",
+        "image": "illustrations/sciences-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Robert Hooke",
+        "Louis Pasteur",
+        "Gregor Mendel",
+        "Charles Darwin"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle température de l’échelle Celsius correspond au zéro absolu ?",
+        "image": "illustrations/sciences-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "−273,15 °C",
+        "−273,00 °C",
+        "−271,15 °C",
+        "−275,15 °C"
+      ]
+    },
+    {
+      "question": {
+        "text": "Pendant la fusion de glace pure à pression atmosphérique constante, la température du mélange reste stable.",
+        "image": "illustrations/sciences-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "À quelle température en °C l’eau pure liquide atteint-elle sa densité maximale à pression normale, à l’entier près ?",
+        "image": "illustrations/sciences-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 4,
+      "min": 0,
+      "max": 8
+    }
+  ]
+}

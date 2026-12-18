@@ -1,51 +1,12 @@
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">    <title>Blind Test 🎵</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#073936">
+  <title>Blind Test · Édition de Noël</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
 </head>
-<body>
-
-  <div id="header-display" style="display:none;">
-    <div id="avatar-display">🎤</div>
-    <span id="pseudo-display"></span>
-  </div>
-
-  <div id="container">
-    <div id="login" class="game-state">
-      <div id="title">Blind Test 🎵</div>
-      <h2>Rejoins la partie !</h2>
-
-      <div id="avatar-chooser">
-        <button id="avatar-prev" class="nav-arrow">◀</button>
-        <div id="current-avatar-icon">🎵</div>         <button id="avatar-next" class="nav-arrow">▶</button>
-      </div>
-
-      <input id="name" placeholder="Entre ton pseudo">
-
-      <div id="avatar-selection" style="display:none;">
-        <button class="avatar-choice" data-avatar="A">😎</button>
-        <button class="avatar-choice" data-avatar="B">🎵</button>
-        <button class="avatar-choice" data-avatar="C">🎸</button>
-      </div>
-
-      <button id="joinBtn">Rejoindre</button>
-    </div>
-
-    <div id="wait" class="game-state" style="display:none;">
-      <h2>En attente de la phase suivante</h2>
-      <p>La suite arrive !</p>
-    </div>
-
-    <div id="game3" class="game-state" style="display:none;">
-      <h2 id="question">Réponds vite !</h2>
-      <div id="answers">
-      </div>
-      <p id="feedback-text"></p>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
-</body>
+<body><div id="root"></div></body>
 </html>

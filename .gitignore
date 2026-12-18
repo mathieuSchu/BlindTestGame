@@ -3,5 +3,8 @@
 /android/
 web/node_modules
 Question/image
-Question/audio
+Question/audio/*
+!Question/audio/Korobeiniki.ogg
 Style/fonts
+
+/web/public/app.js

@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "Dans quel océan se situe la fosse de Porto Rico ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Atlantique",
+        "Pacifique",
+        "Indien",
+        "Austral"
+      ]
+    },
+    {
+      "question": {
+        "text": "Lors de quelles phases lunaires observe-t-on en général les marées de vive-eau ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Nouvelle et pleine lune",
+        "Premier et dernier quartiers",
+        "Seulement au premier quartier",
+        "Seulement en pleine lune"
+      ]
+    },
+    {
+      "question": {
+        "text": "Comment appelle-t-on les algues microscopiques vivant en symbiose avec de nombreux coraux tropicaux ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Zooxanthelles",
+        "Diatomées benthiques",
+        "Laminaires",
+        "Sargasses"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel courant chaud longe la côte est des États-Unis en direction du nord-est ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Gulf Stream",
+        "Courant du Labrador",
+        "Courant des Canaries",
+        "Courant de Californie"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel terme désigne la zone littorale alternativement couverte et découverte par la marée ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Estran",
+        "Plateau continental",
+        "Talus continental",
+        "Plaine abyssale"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel détroit sépare l’Asie de l’Amérique du Nord ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Béring",
+        "Davis",
+        "Magellan",
+        "Drake"
+      ]
+    },
+    {
+      "question": {
+        "text": "En gelant, l’eau de mer rejette une grande partie de son sel dans l’eau environnante.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "La mer des Sargasses est entièrement bordée par des côtes continentales.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "À combien de kilomètres sous la surface se situe le fond du Challenger Deep, au kilomètre le plus proche ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 11,
+      "min": 5,
+      "max": 15
+    },
+    {
+      "question": {
+        "text": "Combien de grammes de sels contient en moyenne un kilogramme d’eau de mer, à l’unité près ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 35,
+      "min": 30,
+      "max": 40
+    },
+    {
+      "question": {
+        "text": "Quel pigment contenant du cuivre donne sa couleur bleue au sang oxygéné de cet animal ?",
+        "image": "illustrations/oceans-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Hémocyanine",
+        "Hémoglobine",
+        "Mélanine",
+        "Myoglobine"
+      ]
+    },
+    {
+      "question": {
+        "text": "De quelle substance minérale les coquilles de mollusques sont-elles principalement constituées ?",
+        "image": "illustrations/oceans-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Carbonate de calcium",
+        "Silice",
+        "Phosphate de calcium",
+        "Chlorure de sodium"
+      ]
+    },
+    {
+      "question": {
+        "text": "D’où vient surtout le panache visible lorsque la baleine expire dans l’air froid ?",
+        "image": "illustrations/oceans-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Condensation du souffle",
+        "Vidange des poumons remplis d’eau",
+        "Jet d’eau de l’estomac",
+        "Fonte de glace sur la peau"
+      ]
+    },
+    {
+      "question": {
+        "text": "Comme les poissons osseux, les requins utilisent une vessie natatoire pour flotter.",
+        "image": "illustrations/oceans-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "En quelle année est sorti aux États-Unis Les Dents de la mer, dont le prédateur figure sur cette image ?",
+        "image": "illustrations/oceans-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1975,
+      "min": 1968,
+      "max": 1978
+    }
+  ]
+}

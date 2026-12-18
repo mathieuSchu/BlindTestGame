@@ -105,3 +105,66 @@ test("coupure Godot : restauration sans réinscription ni réponse tardive", { t
   send(phone, { type: "answer", answer: 1, questionId: 3 });
   assert.deepEqual(await receive(second), { type: "playerAnswer", id, answer: 1, questionId: 3 });
 });
+
+test("échelle : consignes privées, reprise et exclusion de l’auteur", {timeout:5000}, async t => {
+  const game = new WebSocket.Server({port:0,host:"127.0.0.1"});
+  await once(game,"listening");
+  const server = createRelay("ws://127.0.0.1:" + game.address().port);
+  server.listen(0,"127.0.0.1");
+  const [godot] = await once(game,"connection");
+  const phones = [];
+  t.after(()=>{
+    phones.forEach(ws=>ws.terminate());
+    server.close();
+    game.close();
+  });
+  send(godot,{type:"sync",phase:"lobby",sessions:{},answered:{},prompt:{type:"wait"}});
+  async function connect(clientId) {
+    const ws = new WebSocket("ws://127.0.0.1:" + server.address().port);
+    phones.push(ws);
+    await once(ws,"open");
+    send(ws,{type:"identify",clientId});
+    return [ws,await receive(ws)];
+  }
+  async function join(player) {
+    const [ws] = await connect();
+    const registration = receive(godot);
+    send(ws,{type:"join",player,icone:0});
+    return [ws,(await registration).id,(await receive(ws)).clientId];
+  }
+  const [a,idA] = await join("Alice");
+  const [b,idB,token] = await join("Bob");
+  const first = receive(a), second = receive(b);
+  send(godot,{type:"question",mode:"write",questionId:1,numChoices:0,
+    private:{[idA]:{target:6},[idB]:{target:2}}});
+  const alice = await first;
+  assert.deepEqual(alice.detail,{target:6});
+  assert.equal(alice.private,undefined);
+  assert.deepEqual((await second).detail,{target:2});
+  const [c,restore] = await connect(token);
+  assert.deepEqual(restore.player.personal_state.detail,{target:2});
+  const clue = receive(godot);
+  send(a,{type:"answer",questionId:1,answer:" "});
+  send(a,{type:"answer",questionId:1,answer:"Un chat"});
+  assert.equal((await clue).answer,"Un chat");
+  const wait = receive(a), guess = receive(c);
+  send(godot,{type:"question",mode:"slider",questionId:2,numChoices:11,exclude:idA,detail:{clue:"Un chat"}});
+  assert.equal((await wait).type,"wait");
+  assert.deepEqual((await guess).detail,{clue:"Un chat"});
+  const answer = receive(godot);
+  send(a,{type:"answer",questionId:2,answer:6});
+  send(c,{type:"answer",questionId:2,answer:11});
+  send(c,{type:"answer",questionId:2,answer:10});
+  assert.deepEqual(await answer,{type:"playerAnswer",id:idB,questionId:2,answer:10});
+  const range = receive(c);
+  send(godot,{type:"question",mode:"slider",questionId:3,min:1885,numChoices:10});
+  assert.equal((await range).min,1885);
+  const [, resumed] = await connect(token);
+  assert.equal(resumed.player.personal_state.min,1885);
+  assert.equal(resumed.player.personal_state.numChoices,10);
+  const year = receive(godot);
+  for (const value of [1884,1885.5,1895,1894]) {
+    send(phones.at(-1),{type:"answer",questionId:3,answer:value});
+  }
+  assert.deepEqual(await year,{type:"playerAnswer",id:idB,questionId:3,answer:1894});
+});

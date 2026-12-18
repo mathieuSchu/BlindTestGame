@@ -1,0 +1,55 @@
+{
+  "type": "INDICES",
+  "questions": [
+    {
+      "subject": "Un personnage de film",
+      "low": "Très gentil",
+      "high": "Très méchant"
+    },
+    {
+      "subject": "Un plat à partager",
+      "low": "Très léger",
+      "high": "Très copieux"
+    },
+    {
+      "subject": "Une activité du dimanche",
+      "low": "Reposante",
+      "high": "Épuisante"
+    },
+    {
+      "subject": "Une destination de vacances",
+      "low": "Glaciale",
+      "high": "Torride"
+    },
+    {
+      "subject": "Un animal",
+      "low": "Inoffensif",
+      "high": "Dangereux"
+    },
+    {
+      "subject": "Une chanson pour une soirée",
+      "low": "Très calme",
+      "high": "Très dansante"
+    },
+    {
+      "subject": "Un cadeau de Noël",
+      "low": "Très banal",
+      "high": "Très original"
+    },
+    {
+      "subject": "Un métier",
+      "low": "Très silencieux",
+      "high": "Très bruyant"
+    },
+    {
+      "subject": "Un sport",
+      "low": "Très facile",
+      "high": "Très difficile"
+    },
+    {
+      "subject": "Un objet du quotidien",
+      "low": "Minuscule",
+      "high": "Immense"
+    }
+  ]
+}

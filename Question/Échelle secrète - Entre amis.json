@@ -1,0 +1,55 @@
+{
+  "type": "INDICES",
+  "questions": [
+    {
+      "subject": "Une excuse pour arriver en retard",
+      "low": "Pardonnable",
+      "high": "Impardonnable"
+    },
+    {
+      "subject": "Un sujet de discussion à l’apéro",
+      "low": "Sans risque",
+      "high": "Débat explosif"
+    },
+    {
+      "subject": "Une chose à prêter à un ami",
+      "low": "Sans hésiter",
+      "high": "Jamais de la vie"
+    },
+    {
+      "subject": "Une surprise pour un anniversaire",
+      "low": "Très discrète",
+      "high": "Grand spectacle"
+    },
+    {
+      "subject": "Une chanson à chanter au karaoké",
+      "low": "Facile à chanter",
+      "high": "Voix de pro requise"
+    },
+    {
+      "subject": "Un jeu à sortir en soirée",
+      "low": "Ambiance zen",
+      "high": "Amitiés en péril"
+    },
+    {
+      "subject": "Un message envoyé au mauvais groupe",
+      "low": "Sans conséquence",
+      "high": "Gêne absolue"
+    },
+    {
+      "subject": "Un service à demander à un ami",
+      "low": "Petit coup de main",
+      "high": "Énorme faveur"
+    },
+    {
+      "subject": "Un déguisement pour une fête",
+      "low": "Prêt en deux minutes",
+      "high": "Des semaines de travail"
+    },
+    {
+      "subject": "Une chose à faire chez des amis",
+      "low": "Très poli",
+      "high": "Très mal élevé"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "BT",
+  "questions": [
+    {"question":{"text":"Quel titre entends-tu ?","image":"","audio":"aventurier.mp3"},"answer":"L’Aventurier"},
+    {"question":{"text":"Quel titre entends-tu ?","image":"","audio":"lacs.mp3"},"answer":"Les Lacs du Connemara"},
+    {"question":{"text":"Quel titre entends-tu ?","image":"","audio":"Alors.mp3"},"answer":"Alors on danse"},
+    {"question":{"text":"Quel titre entends-tu ?","image":"","audio":"Dancing_Queen.mp3"},"answer":"Dancing Queen"},
+    {"question":{"text":"Quel titre entends-tu ?","image":"","audio":"Stayin.mp3"},"answer":"Stayin’ Alive"},
+    {"question":{"text":"Quel titre entends-tu ?","image":"","audio":"Billie_Jean.mp3"},"answer":"Billie Jean"},
+    {"question":{"text":"Quel titre entends-tu ?","image":"","audio":"OneMoreTime.mp3"},"answer":"One More Time"},
+    {"question":{"text":"Quel titre entends-tu ?","image":"","audio":"Army.mp3"},"answer":"Seven Nation Army"},
+    {"question":{"text":"Quel titre entends-tu ?","image":"","audio":"Shape.mp3"},"answer":"Shape of You"},
+    {"question":{"text":"Quel titre entends-tu ?","image":"","audio":"Korobeiniki.ogg"},"answer":"Korobeïniki (Tetris)"}
+  ]
+}

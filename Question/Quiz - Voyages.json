@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "Quelle capitale européenne est située sur les deux rives du Danube et réunit les anciennes villes de Buda et Pest ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Budapest",
+        "Bratislava",
+        "Belgrade",
+        "Vienne"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle ville japonaise portait autrefois le nom d’Edo ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Tokyo",
+        "Kyoto",
+        "Osaka",
+        "Hiroshima"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel fleuve traverse Prague ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Vltava",
+        "Danube",
+        "Oder",
+        "Vistule"
+      ]
+    },
+    {
+      "question": {
+        "text": "Qui a dessiné la Casa Batlló à Barcelone sous sa forme moderniste actuelle ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Antoni Gaudí",
+        "Santiago Calatrava",
+        "Joan Miró",
+        "Frank Gehry"
+      ]
+    },
+    {
+      "question": {
+        "text": "À quelle civilisation doit-on la cité de Pétra, en Jordanie, à l’époque de son essor commercial ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Nabatéens",
+        "Phéniciens",
+        "Hittites",
+        "Perses"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle île méditerranéenne est séparée de la Corse par les bouches de Bonifacio ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Sardaigne",
+        "Sicile",
+        "Elbe",
+        "Majorque"
+      ]
+    },
+    {
+      "question": {
+        "text": "La capitale de la Nouvelle-Zélande se trouve sur l’île du Sud.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "Le Lesotho est entièrement entouré par l’Afrique du Sud.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "En quelle année l’euro a-t-il été lancé comme monnaie scripturale, avant les billets et les pièces ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1999,
+      "min": 1995,
+      "max": 2005
+    },
+    {
+      "question": {
+        "text": "En quelle année le canal de Suez a-t-il été inauguré ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1869,
+      "min": 1864,
+      "max": 1874
+    },
+    {
+      "question": {
+        "text": "Quelle ville était la capitale du pays illustré juste avant Brasília ?",
+        "image": "illustrations/voyages-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Rio de Janeiro",
+        "Salvador",
+        "São Paulo",
+        "Recife"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel sculpteur français a conçu ce monument offert aux États-Unis ?",
+        "image": "illustrations/voyages-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Auguste Bartholdi",
+        "Auguste Rodin",
+        "Gustave Eiffel",
+        "Antoine Bourdelle"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel empereur a fait construire le Taj Mahal dans le pays représenté ?",
+        "image": "illustrations/voyages-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Shah Jahan",
+        "Akbar",
+        "Babur",
+        "Aurangzeb"
+      ]
+    },
+    {
+      "question": {
+        "text": "La feuille d’érable stylisée du drapeau canadien possède onze pointes.",
+        "image": "illustrations/voyages-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "En quelle année le pays au drapeau blanc à disque rouge a-t-il accueilli ses premiers Jeux olympiques d’été ?",
+        "image": "illustrations/voyages-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 1964,
+      "min": 1960,
+      "max": 1970
+    }
+  ]
+}

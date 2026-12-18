@@ -1,4 +1,5 @@
 extends Node2D
+var illustrated := false
 
 @onready var ans_a :Node2D= $AnswerA
 @onready var ans_b :Node2D= $AnswerB
@@ -11,6 +12,8 @@ extends Node2D
 @onready var ans_d_l :Label= $AnswerD/Answer
 
 func _ready() -> void:
+	for label in [ans_a_l, ans_b_l, ans_c_l, ans_d_l]:
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	SignalInt.update_size.connect(update_pos)
 	update_pos()
 
@@ -47,6 +50,14 @@ func set_text(ans,text):
 		ans_d_l.add_theme_font_size_override("font_size", Global.BASE_FONT_SIZE*score.x)
 func update_pos():
 	var w_size = Global.window_size
+	if illustrated:
+		var panels = [ans_a, ans_b, ans_c, ans_d]
+		for i in panels.size():
+			var label = panels[i].get_node("Answer")
+			label.add_theme_font_size_override("font_size", roundi(22 * w_size.x / 1152))
+			label.size = w_size * Vector2(0.41, 0.17)
+			panels[i].position = w_size * Vector2(0.04 + 0.43 * (i % 2), 0.60 + 0.19 * floori(i / 2.0))
+		return
 	var a_size = ans_a_l.size
 	var b_size = ans_b_l.size
 	var c_size = ans_c_l.size

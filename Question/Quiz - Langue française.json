@@ -1,0 +1,182 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "Comment nomme-t-on un sigle prononcé comme un mot, par exemple « ovni » ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Acronyme",
+        "Anagramme",
+        "Palindrome",
+        "Apocope"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel est le pluriel traditionnel de « bail » dans le sens de contrat de location ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Baux",
+        "Bails",
+        "Bailles",
+        "Bauts"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle expression signifie « faire ressortir un détail » ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Mettre en exergue",
+        "Mettre en demeure",
+        "Mettre en cause",
+        "Mettre en veille"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel mot suisse romand désigne un chiffon servant à laver le sol ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Panosse",
+        "Fourre",
+        "Gouille",
+        "Tabelle"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel est le passé simple de « résoudre » à la première personne du singulier ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Je résolus",
+        "Je résoudis",
+        "Je résolvis",
+        "Je résolai"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle figure de style trouve-t-on dans « une obscure clarté » ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Oxymore",
+        "Anaphore",
+        "Métonymie",
+        "Hyperbole"
+      ]
+    },
+    {
+      "question": {
+        "text": "Dans « les chansons que j’ai entendu chanter », « entendu » reste invariable.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "« Espèce » devient masculin dans « un espèce de drôle » lorsque la personne est un homme.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "Combien de vers compte un sonnet classique français ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 14,
+      "min": 10,
+      "max": 18
+    },
+    {
+      "question": {
+        "text": "Combien de fauteuils compte l’Académie française ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 40,
+      "min": 35,
+      "max": 45
+    },
+    {
+      "question": {
+        "text": "Quel fruit complète l’expression « tomber dans les … » au sens de s’évanouir ?",
+        "image": "illustrations/langue-francaise-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Pommes",
+        "Poires",
+        "Prunes",
+        "Cerises"
+      ]
+    },
+    {
+      "question": {
+        "text": "Que signifie « avoir d’autres chats à fouetter » ?",
+        "image": "illustrations/langue-francaise-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Avoir mieux à faire",
+        "Refuser de répondre",
+        "Parler sans réfléchir",
+        "Faire preuve de sévérité"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quelle figure de style domine dans l’expression illustrée « il pleut des cordes » ?",
+        "image": "illustrations/langue-francaise-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Métaphore",
+        "Litote",
+        "Euphémisme",
+        "Antiphrase"
+      ]
+    },
+    {
+      "question": {
+        "text": "Dans l’expression « les moutons de Panurge », Panurge est un personnage de Molière.",
+        "image": "illustrations/langue-francaise-4.svg",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "Au Scrabble francophone, combien de points vaut la première lettre du nom de ce fruit, sans bonus ?",
+        "image": "illustrations/langue-francaise-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 3,
+      "min": 1,
+      "max": 8
+    }
+  ]
+}

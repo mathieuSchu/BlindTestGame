@@ -12,6 +12,7 @@ signal end_select(choose)
 signal state(state)
 
 signal send_question(num_ans)
+signal custom_question(data)
 signal wait()
 signal end_manche()
 signal update_size()

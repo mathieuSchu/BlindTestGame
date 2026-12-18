@@ -40,7 +40,7 @@ func update_state():
 	var new_state
 	match current_state:
 		State.WAIT:
-			new_state=State.QUESTION	
+			new_state = State.QUESTION if MAX_QUESTION > 0 else State.RES
 		State.QUESTION:
 			new_state=State.QUESTION2
 		State.QUESTION2:
@@ -83,7 +83,6 @@ func on_enter_question2():
 	$ProgressBar.visible = true
 	$Btn_next.visible=false
 	var id = list_q[count_q]
-	question.set_image_v(false)
 	nb_answer_recived=0
 	add_answers(id)
 	time.start()
@@ -116,10 +115,25 @@ func load_questions(path_manche):
 			print("Chargement OK ! Questions :", questions.questions.size())
 		else:
 			push_error("JSON invalide !")
+	questions.questions = questions.questions.filter(valid_range)
 	MAX_QUESTION=min(Global.nb_question,questions.questions.size())
 	list_q=generate_unique_numbers(MAX_QUESTION,questions.questions.size())
 
 	
+func valid_range(q: Dictionary) -> bool:
+	if q.get("mode") != "slider":
+		return true
+	var lower = q.get("min", 0)
+	var upper = q.get("max", 10)
+	for number in [lower, upper, q.answer]:
+		if typeof(number) not in [TYPE_INT, TYPE_FLOAT] or number != int(number):
+			push_warning("Curseur non entier : " + q.question.text)
+			return false
+	if lower >= upper or upper - lower > 10 or q.answer < lower or q.answer > upper:
+		push_warning("Plage de curseur invalide : " + q.question.text)
+		return false
+	return true
+
 func generate_unique_numbers(count: int, max_value: int) -> Array:
 	var numbers = []
 	var pool = []
@@ -140,7 +154,8 @@ func add_question(id)->void:
 	add_child(question)
 	question.set_text(q.question.text)
 	if not q.question.image == "":
-		var path="res://Question/image/"+q.question.image
+		var folder = "res://Question/" if q.question.image.begins_with("illustrations/") else "res://Question/image/"
+		var path = folder + q.question.image
 		question.set_image(path)
 	if not q.question.audio == "":
 		var path="res://Question/audio/"+q.question.audio
@@ -149,21 +164,40 @@ func add_question(id)->void:
 	
 func add_answers(id)->void:
 	var q = questions.questions[id]
+	var mode = q.get("mode", "qcm")
+	if mode == "slider":
+		var lower = int(q.get("min", 0))
+		var upper = int(q.get("max", 10))
+		good_answer = int(q.answer)
+		answers = load("res://Scene/question_type.tscn").instantiate()
+		add_child(answers)
+		answers.set_text("Choisis un nombre entre %d et %d" % [lower, upper])
+		update_size()
+		SignalInt.custom_question.emit({"type":"question", "mode":"slider", "min":lower, "numChoices":upper - lower + 1})
+		return
 	var answer_scene=load("res://Scene/Answer_type.tscn")
 	answers = answer_scene.instantiate()
+	answers.illustrated = not q.question.image.is_empty()
 	add_child(answers)
-	var size_answer = q.answer.size()
+	var options = ["Vrai", "Faux"] if mode == "vf" else q.answer
+	var size_answer = options.size()
 	id_answer = generate_unique_numbers(size_answer,size_answer)
+	if mode == "vf":
+		id_answer = [0, 1]
+		good_answer = 0 if q.answer else 1
 	for i in size_answer:
-		if id_answer[i]==0:
+		if mode != "vf" and id_answer[i]==0:
 			good_answer = i
-		var text = q.answer[id_answer[i]]
+		var text = options[id_answer[i]]
 		answers.set_text(i,text)
 	answers.set_visiblity(size_answer,true)
 	answers.update_pos()
-	SignalInt.emite("send_question",1,size_answer)
+	SignalInt.custom_question.emit({"type":"question", "mode":mode, "numChoices":size_answer})
 	
 func true_answers()->void:
+	if questions.questions[list_q[count_q]].get("mode") == "slider":
+		answers.set_text("Bonne réponse : %d" % good_answer)
+		return
 	for i in id_answer.size():
 		if i == good_answer:
 			answers.set_style(i,1)
@@ -201,6 +235,8 @@ func clean_local_player_score()->void:
 
 func update_size()->void:
 	var w_size=Global.window_size
+	if is_instance_valid(answers) and questions.questions[list_q[count_q]].get("mode") == "slider":
+		answers.position.y = w_size.y * (0.56 if question.image.texture else 0.38)
 	var scale=Vector2(w_size.x/1152.0,w_size.y/648.0)
 	var w_p=w_size.x
 	var l_p=w_size.y/20

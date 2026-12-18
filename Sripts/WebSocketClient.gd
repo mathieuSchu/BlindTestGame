@@ -14,6 +14,7 @@ func _ready() -> void:
 	SignalInt.selection.connect(_emit_selection)
 	SignalInt.state.connect(_emit_global_stat)
 	SignalInt.send_question.connect(_emit_question)
+	SignalInt.custom_question.connect(_open_prompt)
 	SignalInt.wait.connect(_emit_wait)
 
 func start_server():
@@ -75,7 +76,17 @@ func message_recive(data: Dictionary) -> void:
 		"playerAnswer":
 			if not sessions.has(id) or answered.has(id) or prompt.type == "wait":
 				return
-			if data.get("questionId") != question_id or data.answer < 0 or data.answer >= prompt.numChoices:
+			if data.get("questionId") != question_id or prompt.get("exclude") == id:
+				return
+			if prompt.get("mode") == "write":
+				if not data.answer is String or data.answer.strip_edges().is_empty() or data.answer.length() > 80:
+					return
+				if Global.current_state == Global.State.MANCHE and prompt.private.has(id):
+					answered[id] = true
+					SignalInt.signal_answer_q.emit(id, data.answer.strip_edges())
+				return
+			var lower = prompt.get("min", 0)
+			if typeof(data.answer) not in [TYPE_FLOAT, TYPE_INT] or data.answer != int(data.answer) or data.answer < lower or data.answer >= lower + prompt.numChoices:
 				return
 			if prompt.type == "selection" and prompt.id == id and Global.current_state == Global.State.SELECTE:
 				answered[id] = true

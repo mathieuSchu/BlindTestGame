@@ -1,0 +1,186 @@
+{
+  "type": "QCM",
+  "questions": [
+    {
+      "question": {
+        "text": "Quel mammifère venimeux possède un éperon aux pattes arrière chez le mâle ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Ornithorynque",
+        "Échidné à nez court",
+        "Loris lent",
+        "Musaraigne aquatique"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel cétacé est le plus grand des odontocètes, les cétacés à dents ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Cachalot",
+        "Orque",
+        "Rorqual commun",
+        "Baleine à bosse"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel rapace surnommé « casseur d’os » lâche des os en vol pour les briser ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Gypaète barbu",
+        "Vautour fauve",
+        "Milan royal",
+        "Balbuzard pêcheur"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel rongeur européen possède une queue large, plate et couverte d’écailles ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Castor",
+        "Ragondin",
+        "Rat musqué",
+        "Marmotte"
+      ]
+    },
+    {
+      "question": {
+        "text": "Comment nomme-t-on un jeune sanglier qui a perdu ses rayures mais garde un pelage roux ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Bête rousse",
+        "Marcassin en livrée",
+        "Ragot",
+        "Quartannier"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel félin sauvage vit naturellement à la fois dans les Alpes suisses et dans le Jura ?",
+        "image": "",
+        "audio": ""
+      },
+      "answer": [
+        "Lynx boréal",
+        "Lynx ibérique",
+        "Caracal",
+        "Serval"
+      ]
+    },
+    {
+      "question": {
+        "text": "L’orque appartient à la même famille zoologique que le grand dauphin.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": true
+    },
+    {
+      "question": {
+        "text": "Toutes les espèces de chauves-souris se nourrissent exclusivement d’insectes.",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "vf",
+      "answer": false
+    },
+    {
+      "question": {
+        "text": "Combien de mois dure en moyenne la gestation d’une éléphante d’Afrique ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 22,
+      "min": 18,
+      "max": 25
+    },
+    {
+      "question": {
+        "text": "Combien de jours dure normalement l’incubation d’un œuf de poule domestique ?",
+        "image": "",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 21,
+      "min": 18,
+      "max": 24
+    },
+    {
+      "question": {
+        "text": "À quelle famille appartient ce mammifère aquatique ?",
+        "image": "illustrations/animaux-1.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Mustélidés",
+        "Castoridés",
+        "Procyonidés",
+        "Phocidés"
+      ]
+    },
+    {
+      "question": {
+        "text": "Chez le paon bleu, quelles plumes forment l’essentiel de la grande roue ?",
+        "image": "illustrations/animaux-2.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Les couvertures de la queue",
+        "Les rémiges primaires",
+        "Les rectrices seules",
+        "Les plumes du poitrail"
+      ]
+    },
+    {
+      "question": {
+        "text": "Lequel de ces animaux est le plus proche parent du marsupial illustré ?",
+        "image": "illustrations/animaux-3.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Wombat",
+        "Panda roux",
+        "Paresseux",
+        "Ours brun"
+      ]
+    },
+    {
+      "question": {
+        "text": "Quel oiseau de l’hémisphère Sud, incapable de voler, est illustré ici ?",
+        "image": "illustrations/animaux-4.svg",
+        "audio": ""
+      },
+      "answer": [
+        "Manchot",
+        "Petit pingouin",
+        "Macareux moine",
+        "Guillemot de Troïl"
+      ]
+    },
+    {
+      "question": {
+        "text": "Chez le grand requin blanc, combien de fentes branchiales trouve-t-on de chaque côté de la tête ?",
+        "image": "illustrations/animaux-5.svg",
+        "audio": ""
+      },
+      "mode": "slider",
+      "answer": 5,
+      "min": 1,
+      "max": 6
+    }
+  ]
+}
