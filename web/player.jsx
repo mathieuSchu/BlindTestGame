@@ -157,13 +157,25 @@ function Round({screen,send}) {
   };
   const writing = screen.mode === "write";
   const detail = screen.detail;
+  if (screen.mode === "bonus") {
+    const labels = ["Sans bonus", "Tout juste", "50/50"];
+    const rules = ["Garde tes bonus pour plus tard", "Tout correct : +2 000 pts. Une erreur ou un oubli : −2 000 pts.",
+      "Deux choix sur les QCM. Tu gagnes 60 % des points de la manche."];
+    if (choice !== null) return <h2 role="status">Choix enregistré : {labels[choice]}</h2>;
+    return <div className="bonus">
+      <h2>{detail.theme}</h2>
+      {labels.map((label,i) => <button key={i} disabled={!detail.allowed.includes(i)} onClick={()=>submit(i)}>
+        {label}<small>{detail.allowed.includes(i) ? rules[i] : "Déjà utilisé"}</small>
+      </button>)}
+    </div>;
+  }
   if (writing || screen.mode === "slider") {
     if (choice !== null) return <h2 role="status">{writing ? "Indice envoyé !" : "Réponse envoyée !"}</h2>;
     return <form className="scale" onSubmit={e=>{
       e.preventDefault();
       submit(writing ? text.trim() : value);
     }}>
-      <strong>{detail?.subject ?? "Choisis un nombre"}</strong>
+      <strong>{writing && detail?.total ? `Indice ${detail.number}/${detail.total} · ` : ""}{detail?.subject ?? "Choisis un nombre"}</strong>
       {detail?.clue && <div>{detail.author} : « {detail.clue} »</div>}
       <div className="limits"><span>{min} {detail?.low}</span><span>{detail?.high} {max}</span></div>
       {writing ? <>
@@ -181,8 +193,8 @@ function Round({screen,send}) {
   const count = screen.numChoices ?? screen.value;
   return <>
     <h2>{screen.type==="selection"?"Choisis le thème":"À toi de jouer !"}</h2>
-    <div className="answers">{Array.from({length:count},(_,index)=>
-      <button key={index} disabled={choice!==null} aria-pressed={choice===index}
+    <div className="answers">{(detail?.allowed ?? Array.from({length:count},(_,i)=>i)).map(index=>
+      <button key={index} data-index={index} disabled={choice!==null} aria-pressed={choice===index}
         onClick={()=>submit(index)}>{screen.mode==="vf" ? ["Vrai","Faux"][index] : "ABCD"[index]}</button>)}</div>
   </>;
 }

@@ -66,7 +66,6 @@ func _ready() -> void:
 	SignalInt.update_size.connect(update_size)
 	SignalInt.signal_answer_q.connect(_recived_answer)
 	update_size()
-	clean_local_player_score()
 	set_state(State.WAIT)
 	
 func on_enter_wait():
@@ -166,7 +165,7 @@ func add_answers()->void:
 		answers.set_text(i,text)
 	answers.set_visiblity(id_answers.size(),true)
 	answers.update_pos()
-	SignalInt.emite("send_question",1,id_answers.size())
+	SignalInt.custom_question.emit(Global.choice_prompt(id_answers.size(), good_answer, "qcm"))
 	
 func true_answers()->void:
 	for i in id_answers.size():
@@ -187,18 +186,13 @@ func delete_answers()->void:
 func _recived_answer(player_id,answer)->void:
 	nb_answer_recived+=1
 	if answer == good_answer:
-		var point = Global.correct_answer_points(time)
-		Global.list_player[player_id].local_score+=point
-		Global.list_player[player_id].global_score+=point
+		Global.record_correct(player_id, time)
 	if nb_answer_recived == nb_player:
 		if not time.is_stopped():
 			time.stop()
 		SignalInt.emite("wait",0)
 		update_state()
 	
-func clean_local_player_score()->void:
-	for key in Global.list_player.keys():
-		Global.list_player[key].local_score=0
 		
 		
 func update_size()->void:
@@ -217,6 +211,7 @@ func update_size()->void:
 	
 	
 func load_res()->void:
+	Global.finish_round(count_q + 1)
 	var res_sene = load("res://Scene/list_res.tscn")
 	var res = res_sene.instantiate()
 	add_child(res)

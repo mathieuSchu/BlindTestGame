@@ -32,10 +32,11 @@ func update_ranking()->void:
 	var place := 1
 
 	for p in players_array:
-		text += "%d : %s , score : %d\n" % [
+		text += "%d : %s , score : %d  %s\n" % [
 			place,
 			p["name"],
-			p["local_score"]
+			p["local_score"],
+			p.get("bonus_note", "") if Global.current_state == Global.State.MANCHE else ""
 		]
 		place += 1
 	self.text = text

@@ -45,7 +45,7 @@ Pour un curseur, utiliser par exemple `"mode":"slider","min":4470,"max":4480,"an
 
 ### Blind tests musicaux
 
-Pour chaque piste, le jeu tire un départ entre le début et la durée du morceau moins 20 secondes. Par exemple, un morceau de 3 min peut démarrer entre 0:00 et 2:40. Il ne s’agit pas d’une coupure après 20 secondes : si la piste finit avant la fin de la question, la lecture reprend au même point. Une piste de 20 secondes ou moins commence à 0:00. Les questions audio des quiz classiques commencent toujours à 0:00.
+Pour chaque piste, le jeu tire un départ entre le début et la durée du morceau moins 20 secondes. Par exemple, un morceau de 3 min peut démarrer entre 0:00 et 2:40. Il ne s’agit pas d’une coupure après 20 secondes : si la piste finit avant la fin de la question, la lecture reprend au même point. Une piste de 20 secondes ou moins commence à 0:00. Les quiz [Chansons](Question/Quiz%20-%20Chansons.json) et [Cinéma](Question/Quiz%20-%20Cinéma.json) réutilisent chacun cinq extraits des anciens blind tests avec ce même départ aléatoire. Garder les MP3 dans le dossier audio même si les anciennes manches ne sont plus sélectionnées.
 
 Les [sept listes de blind test](Question/Blind%20tests.md) servent de répertoire. La manche jouable [Blind test - Mix](Question/Blind%20test%20-%20Mix.json) regroupe neuf MP3 déjà présents sur ce PC et la mélodie de Tetris. Les MP3 personnels ne sont pas versionnés. Chaque titre peut être joué une fois par manche ; il peut réapparaître comme fausse réponse.
 
@@ -53,15 +53,26 @@ Les [sept listes de blind test](Question/Blind%20tests.md) servent de répertoir
 
 ### Échelle secrète — deux joueurs minimum
 
-Cocher une ou plusieurs éditions : [Originale](Question/Échelle%20secrète.json), [Romandie](Question/Échelle%20secrète%20-%20Romandie.json), [Entre amis](Question/Échelle%20secrète%20-%20Entre%20amis.json) et [Improbable](Question/Échelle%20secrète%20-%20Improbable.json). Chacune contient dix consignes et se joue comme une manche distincte de type `INDICES`. Commencer avec une seule question : elle correspond à un cycle complet pour tout le groupe. Le temps configuré s’applique à chaque étape.
+Cocher une ou plusieurs éditions : [Originale](Question/Échelle%20secrète.json), [Romandie](Question/Échelle%20secrète%20-%20Romandie.json), [Entre amis](Question/Échelle%20secrète%20-%20Entre%20amis.json) et [Improbable](Question/Échelle%20secrète%20-%20Improbable.json). Chacune contient dix consignes et se joue comme une manche distincte de type `INDICES`. Le nombre configuré est le total pour la manche, limité aux consignes disponibles. Le jeu mélange les consignes et les joueurs, puis distribue une consigne par personne à chaque tour de rédaction. Avec dix consignes et quatre joueurs, deux en reçoivent trois et deux en reçoivent deux. Avec douze joueurs, dix écrivent et tous participent aux devinettes. Le temps configuré s’applique à chaque tour de rédaction et à chaque devinette.
 
-1. Après l’introduction, chaque téléphone affiche un sujet, les extrêmes de l’échelle et une valeur privée entre 0 et 10. Chacun écrit un exemple de 80 caractères maximum. Seuls les exemples reçus à temps sont joués.
+1. Chaque auteur reçoit sur son téléphone un sujet, les extrêmes de l’échelle et une valeur privée entre 0 et 10. Il écrit un exemple de 80 caractères maximum. Le tour suivant commence dès que tous les auteurs du tour ont répondu ou à la fin du chrono. Toutes les consignes sont distribuées avant la première devinette. Seuls les exemples reçus à temps sont joués.
 2. Le jeu présente les exemples dans un ordre aléatoire. Les autres joueurs estiment la valeur au curseur. L’auteur attend. Le jeu révèle la valeur après toutes les réponses ou à la fin du chrono. L’animateur passe à l’exemple suivant.
 3. Le devineur reçoit 1 000 points moins 200 par cran d’écart, avec un minimum de zéro. Pour l’auteur, chaque estimation exacte vaut 1 000, un cran d’écart vaut 500 et deux crans valent 200. Au-delà ou sans réponse, la contribution est nulle. L’auteur reçoit la moyenne arrondie sur tous les autres joueurs. Exemple : une réponse exacte et une à un cran donnent 750 points à l’auteur. Aucun bonus de vitesse dans ce mode.
 
 ## Barème classique
 
-En blind test comme en QCM, une erreur ne rapporte rien. Une bonne réponse ajoute aux deux scores **1 000 + la partie entière de (2 000 × temps restant / durée prévue)**. Plus la réponse est rapide, plus le bonus est élevé. Sur 30 secondes, répondre après 3 secondes rapporte 2 800 points, contre 1 200 après 27 secondes.
+Chaque manche vaut **10 000 points maximum avant bonus**, quelle que soit sa longueur. Godot divise les points bruts obtenus par le maximum possible, puis multiplie par 10 000. En Échelle secrète, chaque indice joué vaut au maximum 1 000 points bruts par personne, auteur compris. Sans indice joué, la manche vaut zéro.
+
+En blind test et en quiz, une erreur ou une absence de réponse vaut zéro. Une bonne réponse vaut **1 000 + la partie entière de (2 000 × temps restant / durée prévue)**, soit au maximum 3 000 points bruts par question. Sur 30 secondes, répondre après 3 secondes rapporte 2 800 points bruts, contre 1 200 après 27 secondes.
+
+### Bonus individuels
+
+Après le choix du thème, sauf en Échelle secrète, chaque joueur a 20 secondes pour choisir sur son téléphone. La manche commence dès que tout le monde a choisi. Passer ou laisser le délai expirer conserve les bonus. Chacun est utilisable une fois par partie, jamais les deux dans la même manche, même après reconnexion.
+
+- **Tout juste** : +2 000 points si toutes les réponses sont correctes, sinon −2 000, y compris en cas de réponse manquante. Le score peut être négatif.
+- **50/50** : le téléphone affiche la bonne proposition et une mauvaise tirée au hasard pour chaque question à plus de deux choix. Les vrai/faux et curseurs ne changent pas. Le joueur reçoit 60 % du score de toute la manche, soit au maximum 6 000 points.
+
+Godot arrondit le résultat une seule fois après application du bonus et l’ajoute au total en fin de manche.
 
 ## Où intervenir dans le code
 

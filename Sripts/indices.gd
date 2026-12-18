@@ -3,20 +3,22 @@
 enum Step { INTRO, WRITE, GUESS, REVEAL, RESULTS, END }
 var step := Step.INTRO
 var assignments := {}
-var pool := []
-var clues := {}
+var writers := []
+var dealt := 0
+var current := {}
 var queue := []
 var author
 var exact := 0
 const AUTHOR_POINTS := [1000, 500, 200]
 var author_total := 0
 var close_guesses := 0
+var played_clues := 0
 var panel := Label.new()
 
 func load_questions(path_manche):
 	super.load_questions(path_manche)
-	pool = range(questions.questions.size())
-	pool.shuffle()
+	writers = Global.list_player.keys()
+	writers.shuffle()
 	panel.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	panel.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	panel.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -37,24 +39,30 @@ func update_state():
 			$Btn_next.show()
 			step = Step.WRITE
 		Step.WRITE:
-			for id in Global.list_player:
-				var index = (assignments.size() + count_q + 1) % pool.size()
-				var item = questions.questions[pool[index]].duplicate()
+			if dealt >= MAX_QUESTION or Global.ENDGAME or Global.ENDMANCHE:
+				queue.shuffle()
+				next_clue()
+				return
+			assignments = {}
+			var wave = floori(float(dealt) / nb_player) + 1
+			for i in mini(nb_player, MAX_QUESTION - dealt):
+				var id = writers[i]
+				var item = questions.questions[list_q[dealt]].duplicate()
 				item.target = randi_range(0, 10)
+				item.number = wave
+				item.total = ceili(float(MAX_QUESTION - i) / nb_player)
 				assignments[id] = item
-			panel.text = "À vos téléphones !   •   %d / %d\n\nÉcrivez votre exemple sans révéler votre valeur." % [count_q + 2, MAX_QUESTION]
+				dealt += 1
+			panel.text = "Rédaction   •   %d / %d\n\nÉcrivez vos indices sur le téléphone.\nSi vous n’avez pas de consigne, attendez les devinettes." % [wave, ceili(float(MAX_QUESTION) / nb_player)]
 			open_turn({"mode":"write", "private":assignments, "numChoices":0})
 		Step.REVEAL:
 			next_clue()
 		Step.RESULTS:
-			if count_q + 1 < MAX_QUESTION and not Global.ENDGAME and not Global.ENDMANCHE:
-				step = Step.WRITE
-				update_state()
-			else:
-				panel.hide()
-				load_res()
-				$Btn_next.show()
-				step = Step.END
+			panel.hide()
+			Global.finish_round(played_clues, true)
+			load_res()
+			$Btn_next.show()
+			step = Step.END
 		Step.END:
 			on_enter_end()
 
@@ -68,35 +76,35 @@ func open_turn(data):
 
 func next_clue():
 	if queue.is_empty() or Global.ENDGAME or Global.ENDMANCHE:
-		assignments.clear()
-		clues.clear()
-		count_q += 1
 		step = Step.RESULTS
 		update_state()
 		return
 	step = Step.GUESS
-	author = queue.pop_front()
+	current = queue.pop_front()
+	author = current.id
+	played_clues += 1
 	exact = 0
 	author_total = 0
 	close_guesses = 0
-	var item = assignments[author]
+	var item = current.item
 	var detail = {"subject":item.subject, "low":item.low, "high":item.high,
-		"clue":clues[author], "author":Global.list_player[author].name}
-	panel.text = "%s\n0 : %s   —   10 : %s\n\n%s propose :\n« %s »" % [
-		item.subject, item.low, item.high, detail.author, detail.clue]
+		"clue":current.clue, "author":Global.list_player[author].name}
+	panel.text = "%d / %d   •   %s\n0 : %s   —   10 : %s\n\n%s propose :\n« %s »" % [
+		played_clues, played_clues + queue.size(), item.subject, item.low, item.high, detail.author, detail.clue]
 	open_turn({"mode":"slider", "exclude":author, "detail":detail, "numChoices":11})
 
 func award(id, points):
 	Global.list_player[id].local_score += points
-	Global.list_player[id].global_score += points
 
 func _recived_answer(id, answer):
 	if time.is_stopped():
 		return
 	if step == Step.WRITE:
-		clues[id] = answer
+		if not assignments.has(id):
+			return
+		queue.append({"id":id, "item":assignments[id], "clue":answer})
 	elif step == Step.GUESS and id != author:
-		var distance = absi(answer - assignments[author].target)
+		var distance = absi(answer - current.item.target)
 		award(id, maxi(0, 1000 - 200 * distance))
 		if distance < AUTHOR_POINTS.size():
 			author_total += AUTHOR_POINTS[distance]
@@ -107,7 +115,7 @@ func _recived_answer(id, answer):
 	else:
 		return
 	nb_answer_recived += 1
-	if nb_answer_recived == nb_player - int(step == Step.GUESS):
+	if nb_answer_recived == (assignments.size() if step == Step.WRITE else nb_player - 1):
 		_on_timer_timeout()
 
 func _on_timer_timeout():
@@ -115,16 +123,13 @@ func _on_timer_timeout():
 	$ProgressBar.hide()
 	SignalInt.wait.emit()
 	if step == Step.WRITE:
-		queue = clues.keys()
-		queue.shuffle()
-		if not queue.is_empty():
-			next_clue()
-			return
-		panel.text = "Aucun indice reçu."
+		assignments = {}
+		update_state()
+		return
 	elif step == Step.GUESS:
 		var bonus = roundi(float(author_total) / (nb_player - 1))
 		award(author, bonus)
 		panel.text += "\n\nValeur : %d / 10   •   Exactes : %d   •   Proches : %d   •   Auteur : +%d" % [
-			assignments[author].target, exact, close_guesses, bonus]
+			current.item.target, exact, close_guesses, bonus]
 	step = Step.REVEAL
 	$Btn_next.show()

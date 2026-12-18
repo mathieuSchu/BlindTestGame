@@ -33,6 +33,7 @@ func _ready():
 		sample.queue_free()
 		await get_tree().process_frame
 	print("AUDIO ", tracks, " pistes, minimum ", shortest)
+	Global.begin_round()
 	var round_scene = preload("res://Scene/manche_BT.tscn").instantiate()
 	add_child(round_scene)
 	round_scene.load_questions("res://Question/Blind test - Mix.json")

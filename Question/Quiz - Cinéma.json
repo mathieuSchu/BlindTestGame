@@ -3,15 +3,15 @@
   "questions": [
     {
       "question": {
-        "text": "Qui a composé la musique du film Titanic de James Cameron ?",
+        "text": "Quel acteur incarne le patriarche de la famille dans le premier film de cette saga ?",
         "image": "",
-        "audio": ""
+        "audio": "Leparrain.mp3"
       },
       "answer": [
-        "James Horner",
-        "Hans Zimmer",
-        "John Williams",
-        "Alan Silvestri"
+        "Marlon Brando",
+        "Al Pacino",
+        "Robert De Niro",
+        "James Caan"
       ]
     },
     {
@@ -29,9 +29,9 @@
     },
     {
       "question": {
-        "text": "Quel acteur joue le père d’Indiana Jones dans La Dernière Croisade ?",
+        "text": "Qui joue le père du héros de cette saga dans La Dernière Croisade ?",
         "image": "",
-        "audio": ""
+        "audio": "Indiana_Jones.mp3"
       },
       "answer": [
         "Sean Connery",
@@ -42,15 +42,15 @@
     },
     {
       "question": {
-        "text": "Qui a composé la majeure partie de la musique du Fabuleux Destin d’Amélie Poulain ?",
+        "text": "Quel compositeur italien a signé cette musique de western ?",
         "image": "",
-        "audio": ""
+        "audio": "bon.mp3"
       },
       "answer": [
-        "Yann Tiersen",
-        "Alexandre Desplat",
-        "Éric Serra",
-        "Vladimir Cosma"
+        "Ennio Morricone",
+        "Nino Rota",
+        "Nicola Piovani",
+        "Giorgio Moroder"
       ]
     },
     {
@@ -90,9 +90,9 @@
     },
     {
       "question": {
-        "text": "Dans Matrix, la pilule bleue permet à Neo de découvrir le monde réel.",
+        "text": "Dans la saga évoquée par cet extrait, le parrain du héros est Remus Lupin.",
         "image": "",
-        "audio": ""
+        "audio": "HARRY.mp3"
       },
       "mode": "vf",
       "answer": false
@@ -110,14 +110,14 @@
     },
     {
       "question": {
-        "text": "En quelle année La vie est belle de Roberto Benigni a-t-il reçu le Grand Prix du Festival de Cannes ?",
+        "text": "En quelle année le tout premier film de cette saga est-il sorti aux États-Unis ?",
         "image": "",
-        "audio": ""
+        "audio": "Star_War.mp3"
       },
       "mode": "slider",
-      "answer": 1998,
-      "min": 1990,
-      "max": 2000
+      "answer": 1977,
+      "min": 1971,
+      "max": 1981
     },
     {
       "question": {

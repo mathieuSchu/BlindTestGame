@@ -3,15 +3,15 @@
   "questions": [
     {
       "question": {
-        "text": "Sur quel premier album de Stromae figure Alors on danse ?",
+        "text": "Quel groupe a fait son grand retour en 2002 avec ce titre ?",
         "image": "",
-        "audio": ""
+        "audio": "lune.mp3"
       },
       "answer": [
-        "Cheese",
-        "Racine carrée",
-        "Multitude",
-        "Cure"
+        "Indochine",
+        "Téléphone",
+        "Louise Attaque",
+        "Noir Désir"
       ]
     },
     {
@@ -29,28 +29,28 @@
     },
     {
       "question": {
-        "text": "Qui a composé la musique de Désenchantée pour Mylène Farmer ?",
+        "text": "À qui le chanteur s’adresse-t-il dans cette chanson ?",
         "image": "",
-        "audio": ""
+        "audio": "Mistral.mp3"
       },
       "answer": [
-        "Laurent Boutonnat",
-        "Jean-Jacques Goldman",
-        "Pascal Obispo",
-        "Michel Berger"
+        "À sa fille",
+        "À sa mère",
+        "À son frère",
+        "À son premier amour"
       ]
     },
     {
       "question": {
-        "text": "Dans quel groupe Brian May et Roger Taylor jouaient-ils ensemble avant de former Queen ?",
+        "text": "Sur quel album de Queen ce morceau est-il paru ?",
         "image": "",
-        "audio": ""
+        "audio": "Rhapsody.mp3"
       },
       "answer": [
-        "Smile",
-        "Genesis",
-        "The Yardbirds",
-        "The Zombies"
+        "A Night at the Opera",
+        "News of the World",
+        "Jazz",
+        "The Game"
       ]
     },
     {
@@ -90,12 +90,12 @@
     },
     {
       "question": {
-        "text": "Le premier enregistrement commercial de Comme d’habitude a été réalisé par Frank Sinatra.",
+        "text": "Ce morceau et Just Dance figurent sur le même album studio de Lady Gaga.",
         "image": "",
-        "audio": ""
+        "audio": "PokerFace.mp3"
       },
       "mode": "vf",
-      "answer": false
+      "answer": true
     },
     {
       "question": {
@@ -110,14 +110,14 @@
     },
     {
       "question": {
-        "text": "En quelle année Michael Jackson a-t-il sorti l’album Thriller ?",
+        "text": "En quelle année est sorti Nevermind, l’album qui s’ouvre sur ce morceau ?",
         "image": "",
-        "audio": ""
+        "audio": "Smells.mp3"
       },
       "mode": "slider",
-      "answer": 1982,
-      "min": 1980,
-      "max": 1990
+      "answer": 1991,
+      "min": 1986,
+      "max": 1996
     },
     {
       "question": {

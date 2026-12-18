@@ -65,7 +65,6 @@ func _ready() -> void:
 	SignalInt.update_size.connect(update_size)
 	SignalInt.signal_answer_q.connect(_recived_answer)
 	update_size()
-	clean_local_player_score()
 	set_state(State.WAIT)
 			
 func on_enter_wait():
@@ -97,6 +96,7 @@ func on_enter_answer2():
 	delete_answers()
 	print(" Manche Answer2")
 func on_enter_res():
+	Global.finish_round(count_q + 1)
 	print("Manche RES")
 	load_res()
 func on_enter_end():
@@ -159,7 +159,7 @@ func add_question(id)->void:
 		question.set_image(path)
 	if not q.question.audio == "":
 		var path="res://Question/audio/"+q.question.audio
-		question.set_audio(path)
+		question.set_audio(path, true)
 	
 	
 func add_answers(id)->void:
@@ -192,7 +192,7 @@ func add_answers(id)->void:
 		answers.set_text(i,text)
 	answers.set_visiblity(size_answer,true)
 	answers.update_pos()
-	SignalInt.custom_question.emit({"type":"question", "mode":mode, "numChoices":size_answer})
+	SignalInt.custom_question.emit(Global.choice_prompt(size_answer, good_answer, mode))
 	
 func true_answers()->void:
 	if questions.questions[list_q[count_q]].get("mode") == "slider":
@@ -219,18 +219,13 @@ func load_res()->void:
 func _recived_answer(player_id,answer)->void:
 	nb_answer_recived+=1
 	if answer == good_answer:
-		var point = Global.correct_answer_points(time)
-		Global.list_player[player_id].local_score+=point
-		Global.list_player[player_id].global_score+=point
+		Global.record_correct(player_id, time)
 	if nb_answer_recived == nb_player:
 		if not time.is_stopped():
 			time.stop()
 		SignalInt.emite("wait",0)
 		update_state()
 	
-func clean_local_player_score()->void:
-	for key in Global.list_player.keys():
-		Global.list_player[key].local_score=0
 
 
 func update_size()->void:

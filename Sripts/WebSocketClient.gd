@@ -88,6 +88,9 @@ func message_recive(data: Dictionary) -> void:
 			var lower = prompt.get("min", 0)
 			if typeof(data.answer) not in [TYPE_FLOAT, TYPE_INT] or data.answer != int(data.answer) or data.answer < lower or data.answer >= lower + prompt.numChoices:
 				return
+			var detail = prompt.get("private", {}).get(id, {})
+			if detail.has("allowed") and not detail.allowed.has(int(data.answer)):
+				return
 			if prompt.type == "selection" and prompt.id == id and Global.current_state == Global.State.SELECTE:
 				answered[id] = true
 				SignalInt.signal_answer_s.emit(int(data.answer))

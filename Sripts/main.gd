@@ -156,7 +156,15 @@ func on_enter_selecte()->void:
 	
 func on_enter_manche()->void:
 	SignalInt.emite("state",1,"manche")
-	start_manche()
+	Global.begin_round()
+	var theme = Global.list_manche[Global.curent_manche]
+	if qcmOrBt(Global.path_queations + theme) == 2:
+		start_manche()
+	else:
+		var picker = preload("res://Sripts/bonus.gd").new()
+		add_child(picker)
+		picker.completed.connect(start_manche, CONNECT_ONE_SHOT)
+		picker.start(theme.get_basename())
 	print(" Main Manche")
 func on_enter_result()->void:
 	SignalInt.emite("state",1,"resultat")

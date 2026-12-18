@@ -167,4 +167,30 @@ test("échelle : consignes privées, reprise et exclusion de l’auteur", {timeo
     send(phones.at(-1),{type:"answer",questionId:3,answer:value});
   }
   assert.deepEqual(await year,{type:"playerAnswer",id:idB,questionId:3,answer:1894});
+  const plain = receive(a), reduced = receive(phones.at(-1));
+  send(godot,{type:"question",mode:"qcm",questionId:4,numChoices:4,private:{[idB]:{allowed:[1,3]}}});
+  assert.equal((await plain).detail,undefined);
+  assert.deepEqual((await reduced).detail.allowed,[1,3]);
+  const [phone, restored] = await connect(token);
+  assert.deepEqual(restored.player.personal_state.detail.allowed,[1,3]);
+  const selected = receive(godot);
+  for (const value of [0,2,3]) send(phone,{type:"answer",questionId:4,answer:value});
+  assert.equal((await selected).answer,3);
+  const skipped = receive(a), available = receive(phone);
+  send(godot,{type:"question",mode:"bonus",questionId:5,numChoices:3,
+    private:{[idA]:{allowed:[0]},[idB]:{allowed:[0,2]}}});
+  assert.equal((await skipped).type,"wait");
+  assert.deepEqual((await available).detail.allowed,[0,2]);
+  const bonus = receive(godot);
+  for (const value of [1,2]) send(phone,{type:"answer",questionId:5,answer:value});
+  assert.equal((await bonus).answer,2);
+  const [, locked] = await connect(token);
+  assert.equal(locked.player.personal_state.type,"wait");
+  const writing = receive(a), spectator = receive(phones.at(-1));
+  send(godot,{type:"question",mode:"write",questionId:6,numChoices:0,
+    private:{[idA]:{number:3,total:3,target:8}}});
+  assert.deepEqual((await writing).detail,{number:3,total:3,target:8});
+  assert.equal((await spectator).type,"wait");
+  const [, waiting] = await connect(token);
+  assert.equal(waiting.player.personal_state.type,"wait");
 });
